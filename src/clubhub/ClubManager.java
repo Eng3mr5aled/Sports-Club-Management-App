@@ -65,9 +65,11 @@ public class ClubManager {
         a.addParticipant(m); // throws ActivityFullException
         Enrollment e = new Enrollment(m, a);
         enrollments.add(e);
-        Payment p = new ActivityPayment(m, a);
-        p.processPayment();
-        payments.add(p);
+        if (a.calculateFee(m) > 0) { // a free activity has nothing to pay
+            Payment p = new ActivityPayment(m, a);
+            p.processPayment();
+            payments.add(p);
+        }
         return e;
     }
     public void cancelEnrollment(String memberId, String activityId) throws MemberNotFoundException {

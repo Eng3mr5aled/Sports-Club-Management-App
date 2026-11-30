@@ -4,7 +4,7 @@ import java.time.LocalDate;
 import java.util.HashMap;
 import java.util.Map;
 
-/** GUI-only extra data (date of birth from the DatePicker); Part 1 does not store it. */
+/** GUI-only extra data (the optional date of birth); Part 1 does not store it. */
 public final class MemberExtras {
     private static final Map<String, LocalDate> BIRTHDAYS = new HashMap<>();
     private MemberExtras() {}

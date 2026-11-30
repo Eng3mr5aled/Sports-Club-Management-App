@@ -1,0 +1,97 @@
+package clubpulse;
+
+import clubhub.*;
+
+import javafx.scene.control.Label;
+import javafx.scene.paint.Color;
+import javafx.scene.text.Font;
+import javafx.scene.text.FontWeight;
+
+/** All colours, fonts and text styles in one place. Change a colour here and the whole app follows. */
+public final class Theme {
+    public static final String NAVY = "#101d3d";
+    public static final String INK = "#17213a";
+    public static final String MUTED = "#626d88";
+    public static final String LINE = "#e0e5ef";
+    public static final String BACKGROUND = "#eef1f7";
+    public static final String WHITE = "#ffffff";
+    public static final String PITCH = "#11714f";
+    public static final String ORANGE = "#cb520a";
+    public static final String ORANGE_DARK = "#a94306";
+    public static final String BLUE = "#2563c9";
+    public static final String TEAL = "#0b7c80";
+    public static final String PLUM = "#7b45b5";
+    public static final String GOLD = "#9a6b08";
+    public static final String RED = "#c02a2a";
+
+    private Theme() {
+    }
+
+    public static Font regular(double size) {
+        return Font.font("Manrope", size);
+    }
+
+    public static Font bold(double size) {
+        return Font.font("Manrope", FontWeight.BOLD, size);
+    }
+
+    public static Font heavy(double size) {
+        return Font.font("Manrope ExtraBold", size);
+    }
+
+    private static Label label(String text, Font font, String color) {
+        Label label = new Label(text);
+        label.setFont(font);
+        label.setTextFill(Color.web(color));
+        return label;
+    }
+
+    public static Label text(String text) {
+        return label(text, regular(13), INK);
+    }
+
+    /** Secondary text. Wraps to the next line when there is not enough room. */
+    public static Label muted(String text) {
+        Label label = label(text, regular(12.5), MUTED);
+        label.setWrapText(true);
+        return label;
+    }
+
+    public static Label strong(String text) {
+        return label(text, bold(13.5), INK);
+    }
+
+    public static Label heading(String text, double size) {
+        return label(text, heavy(size), INK);
+    }
+
+    public static Label colored(String text, Font font, String color) {
+        return label(text, font, color);
+    }
+
+    /** A small rounded tag, for example the membership type. */
+    public static Label tag(String text, String color) {
+        Label label = label(text, bold(11), color);
+        label.setStyle("-fx-background-color: " + color + "1f; -fx-background-radius: 20; -fx-padding: 3 9 3 9;");
+        label.setMinWidth(Label.USE_PREF_SIZE);
+        return label;
+    }
+
+    /** Style string for a rounded box with a border. */
+    public static String box(String background, String border, int radius) {
+        return "-fx-background-color: " + background + "; -fx-background-radius: " + radius
+                + "; -fx-border-color: " + border + "; -fx-border-radius: " + radius + "; -fx-border-width: 1.5;";
+    }
+
+    public static String colorOf(SportsActivity activity) {
+        if (activity instanceof Tournament) return PLUM;
+        if (activity instanceof PersonalTraining) return TEAL;
+        return BLUE;
+    }
+
+    public static String colorOfPlan(String membershipType) {
+        if (membershipType.equals("Premium")) return GOLD;
+        if (membershipType.equals("Student")) return PITCH;
+        return BLUE;
+    }
+}
