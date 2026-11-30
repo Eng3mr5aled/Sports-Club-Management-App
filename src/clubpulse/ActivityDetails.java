@@ -16,7 +16,7 @@ public final class ActivityDetails {
         FlowPane people = new FlowPane(8, 8);
         for (Member member : activity.getParticipants()) {
             HBox person = Page.row(8, new Avatar(member.getName(), 13), Theme.text(member.getName()));
-            person.setStyle(Theme.box(Theme.WHITE, Theme.LINE, 20) + " -fx-padding: 4 12 4 4;");
+            person.setStyle(Theme.box(Theme.CREAM, Theme.LINE, 20) + " -fx-padding: 4 12 4 4;");
             people.getChildren().add(person);
         }
         if (activity.getParticipants().isEmpty()) {

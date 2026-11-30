@@ -76,8 +76,8 @@ public class ClickableBox extends HBox {
     }
 
     private void updateStyle() {
-        String background = selected ? "#fff4ec" : mouseOver ? "#f6f8fc" : Theme.WHITE;
-        String border = selected ? Theme.ORANGE : isFocused() && !pressedByMouse ? "#f29a4a" : mouseOver ? "#bcc5d8" : Theme.LINE;
+        String background = selected ? "#f1ebff" : mouseOver ? "#f5ead0" : Theme.CREAM;
+        String border = selected ? Theme.ORANGE : isFocused() && !pressedByMouse ? "#a978ff" : mouseOver ? "#c9b8f0" : Theme.LINE;
         if (warning) {
             background = "#fdecec";
             border = Theme.RED;

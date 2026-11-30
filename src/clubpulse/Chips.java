@@ -42,7 +42,7 @@ public class Chips extends FlowPane {
         if (index == selected) {
             button.setColors(Theme.NAVY, Theme.NAVY, Theme.WHITE, Theme.NAVY);
         } else {
-            button.setColors(Theme.WHITE, Theme.BACKGROUND, Theme.INK, "#c9d0df");
+            button.setColors(Theme.CREAM, Theme.BACKGROUND, Theme.INK, "#cfc3ea");
         }
     }
 

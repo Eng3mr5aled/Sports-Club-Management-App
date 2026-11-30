@@ -41,12 +41,12 @@ public class StyledButton extends Button {
     }
 
     public static StyledButton secondary(String text) {
-        return new StyledButton(text, Theme.WHITE, Theme.BACKGROUND, Theme.INK, "#c9d0df");
+        return new StyledButton(text, Theme.CREAM, Theme.BACKGROUND, Theme.INK, "#cfc3ea");
     }
 
     /** For the dark header bar. */
     public static StyledButton onDark(String text) {
-        return new StyledButton(text, "transparent", "#26365f", Theme.WHITE, "#41527d");
+        return new StyledButton(text, "transparent", "#29194c", Theme.WHITE, "#4b3a7a");
     }
 
     public final void setColors(String background, String hoverBackground, String textColor, String borderColor) {
@@ -58,7 +58,7 @@ public class StyledButton extends Button {
     }
 
     private void updateStyle() {
-        String border = isFocused() && !pressedByMouse ? "#f29a4a" : borderColor;
+        String border = isFocused() && !pressedByMouse ? "#a978ff" : borderColor;
         setStyle(Theme.box(mouseOver ? hoverBackground : background, border, 10)
                 + " -fx-background-insets: 0; -fx-text-fill: " + textColor
                 + "; -fx-padding: 8 16 8 16; -fx-cursor: hand;");
