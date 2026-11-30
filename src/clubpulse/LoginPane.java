@@ -19,7 +19,7 @@ public class LoginPane extends HBox {
         VBox words = new VBox(14,
                 new LogoMark(72),
                 Theme.colored("ClubPulse", Theme.heavy(46), Theme.WHITE),
-                Theme.colored("Members, classes and payments in one place.", Theme.regular(15), "#d5efe4"));
+                Theme.colored("Members, classes and payments in one place.", Theme.regular(15), "#eee8ff"));
         words.setAlignment(Pos.CENTER);
         StackPane left = new StackPane(new PitchPane(0, true, 0.32), words);
         left.setMinWidth(0);
@@ -52,7 +52,7 @@ public class LoginPane extends HBox {
         form.setPadding(new Insets(40, 60, 40, 60));
         form.setPrefWidth(460);
         form.setMinWidth(460);
-        form.setStyle("-fx-background-color: white;");
+        form.setStyle("-fx-background-color: " + Theme.CREAM + ";");
 
         getChildren().addAll(left, form);
     }

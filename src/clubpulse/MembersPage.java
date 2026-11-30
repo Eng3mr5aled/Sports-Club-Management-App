@@ -92,7 +92,7 @@ public class MembersPage extends Page {
             VBox words = new VBox(1, Theme.strong(a.getName()),
                     Theme.muted(Fmt.slot(a.getSchedule()) + ", " + a.getSchedule().getVenue()));
             HBox line = row(10, grow(words), Theme.tag(a.getActivityType(), Theme.colorOf(a)));
-            line.setStyle(Theme.box("#f7f9fc", Theme.LINE, 12) + " -fx-padding: 9 12 9 12;");
+            line.setStyle(Theme.box("#f5ead0", Theme.LINE, 12) + " -fx-padding: 9 12 9 12;");
             activities.getChildren().add(line);
         }
         if (activities.getChildren().isEmpty()) {

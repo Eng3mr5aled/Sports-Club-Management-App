@@ -46,7 +46,7 @@ public class MainPane extends StackPane {
                 new MembersPage(this), new RegisterPage(this), new EnrollPage(this), new PaymentsPage(this),
                 new HistoryPage(this)};
 
-        Label clock = Theme.colored("", Theme.bold(12.5), "#c8d3f0");
+        Label clock = Theme.colored("", Theme.bold(12.5), "#d8ccef");
         clockThread = new Thread(new ClockTask(clock));
         clockThread.start();
 
@@ -75,7 +75,7 @@ public class MainPane extends StackPane {
         StyledButton signOut = StyledButton.onDark("Sign out");
         signOut.setOnAction(e -> onSignOut.run());
         HBox bar = new HBox(12, new LogoMark(36), Theme.colored("ClubPulse", Theme.heavy(20), Theme.WHITE), space,
-                clock, new Rectangle(1, 24, Color.web("#41527d")), new Avatar("Admin", 15),
+                clock, new Rectangle(1, 24, Color.web("#4b3a7a")), new Avatar("Admin", 15),
                 Theme.colored(LoginPane.USER, Theme.bold(12.5), Theme.WHITE), signOut);
         bar.setAlignment(Pos.CENTER_LEFT);
         bar.setPadding(new Insets(12, 20, 12, 20));
@@ -88,7 +88,7 @@ public class MainPane extends StackPane {
         box.setPadding(new Insets(18, 12, 18, 12));
         box.setPrefWidth(204);
         box.setMinWidth(204);
-        box.setStyle("-fx-background-color: white; -fx-border-color: transparent " + Theme.LINE
+        box.setStyle("-fx-background-color: " + Theme.CREAM + "; -fx-border-color: transparent " + Theme.LINE
                 + " transparent transparent;");
         String[] dots = {Theme.ORANGE, Theme.BLUE, Theme.BLUE, Theme.BLUE, Theme.PITCH, Theme.PITCH,
                 Theme.PLUM, Theme.PLUM, Theme.PLUM};

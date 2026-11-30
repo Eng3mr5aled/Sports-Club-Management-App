@@ -13,7 +13,7 @@ public class MeterBar extends Pane {
     private double used = 0;
 
     public MeterBar() {
-        Rectangle track = part(Color.web("#e6eaf2"));
+        Rectangle track = part(Color.web("#e6ddf8"));
         track.widthProperty().bind(widthProperty());
         setMinSize(0, HEIGHT);
         setPrefSize(100, HEIGHT);

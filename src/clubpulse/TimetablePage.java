@@ -56,7 +56,7 @@ public class TimetablePage extends Page {
             Label heading = Theme.colored(Fmt.day(day), Theme.bold(12.5), today ? Theme.WHITE : Theme.INK);
             heading.setMaxWidth(Double.MAX_VALUE);
             heading.setAlignment(Pos.CENTER);
-            heading.setStyle("-fx-background-color: " + (today ? Theme.NAVY : Theme.WHITE)
+            heading.setStyle("-fx-background-color: " + (today ? Theme.NAVY : Theme.CREAM)
                     + "; -fx-background-radius: 10; -fx-padding: 9 2 9 2;");
 
             VBox column = new VBox(8, heading);

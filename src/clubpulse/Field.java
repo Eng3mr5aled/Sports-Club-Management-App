@@ -29,8 +29,8 @@ public class Field extends VBox {
     }
 
     private void updateStyle() {
-        String border = input.isFocused() ? Theme.ORANGE : "#c9d0df";
-        input.setStyle(Theme.box(Theme.WHITE, border, 10) + " -fx-background-insets: 0; -fx-padding: 9 12 9 12;"
+        String border = input.isFocused() ? Theme.ORANGE : "#cfc3ea";
+        input.setStyle(Theme.box(Theme.CREAM, border, 10) + " -fx-background-insets: 0; -fx-padding: 9 12 9 12;"
                 + " -fx-text-fill: " + Theme.INK + "; -fx-prompt-text-fill: #8a93a9;");
     }
 

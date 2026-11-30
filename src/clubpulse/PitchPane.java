@@ -20,7 +20,11 @@ public class PitchPane extends Pane {
      * @param circleShare radius of the centre circle as a share of the height
      */
     public PitchPane(int corner, boolean goalAreas, double circleShare) {
-        setStyle("-fx-background-color: " + Theme.PITCH + "; -fx-background-radius: " + corner + ";");
+        this(corner, goalAreas, circleShare, Theme.DEEP);
+    }
+
+    public PitchPane(int corner, boolean goalAreas, double circleShare, String background) {
+        setStyle("-fx-background-color: " + background + "; -fx-background-radius: " + corner + ";");
         setMinSize(0, 0);
         setPrefSize(0, 0); // the parent decides the size, not the shapes
 
