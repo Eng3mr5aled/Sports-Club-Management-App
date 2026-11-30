@@ -1,0 +1,79 @@
+package clubpulse;
+
+import clubhub.ClubManager;
+import clubhub.Member;
+import clubhub.SportsActivity;
+
+import javafx.geometry.Pos;
+import javafx.scene.layout.HBox;
+import javafx.scene.layout.VBox;
+import javafx.scene.paint.Color;
+import javafx.scene.shape.Circle;
+
+/** [S4] Activities to choose from, with free places and the fee for the chosen member. */
+public class ActivityList extends VBox {
+    private final ClubManager club;
+    private String selectedId;
+    private Runnable onSelect;
+
+    public ActivityList(ClubManager club) {
+        super(8);
+        this.club = club;
+    }
+
+    /** @param member the chosen member, or null if there is none yet */
+    public void refresh(Member member) {
+        // remember which row has the keyboard focus, because all rows are made again
+        int focused = -1;
+        for (int i = 0; i < getChildren().size(); i++) {
+            if (getChildren().get(i).isFocused()) focused = i;
+        }
+        getChildren().clear();
+        for (SportsActivity activity : club.getActivitiesSorted()) {
+            VBox words = new VBox(2, Theme.strong(activity.getName()),
+                    Theme.muted(Fmt.slot(activity.getSchedule()) + ", " + activity.getSchedule().getVenue()));
+
+            HBox status;
+            if (member != null && activity.getParticipants().contains(member)) {
+                status = Page.row(0, Theme.tag("Enrolled", Theme.PITCH));
+            } else if (activity.isFull()) {
+                status = Page.row(0, Theme.tag("Full", Theme.RED));
+            } else {
+                status = Page.row(0, Theme.muted(Fmt.places(activity)));
+            }
+
+            double fee = member == null ? activity.getBaseFee() : activity.calculateFee(member);
+            HBox money = Page.row(0, Theme.strong(Fmt.money(fee)));
+            money.setAlignment(Pos.CENTER_RIGHT);
+
+            ClickableBox box = new ClickableBox(Page.row(12,
+                    new Circle(5, Color.web(Theme.colorOf(activity))), Page.grow(words),
+                    Page.width(status, 68), Page.width(money, 94)));
+            box.setSelected(activity.getId().equals(selectedId));
+            box.setOnChoose(() -> {
+                selectedId = activity.getId();
+                if (onSelect != null) onSelect.run();
+            });
+            getChildren().add(box);
+        }
+        if (club.getActivities().isEmpty()) {
+            getChildren().add(Theme.muted("No activities yet. Add one on the Activities screen."));
+        }
+        if (focused >= 0 && focused < getChildren().size()) getChildren().get(focused).requestFocus();
+    }
+
+    public SportsActivity getSelected() {
+        for (SportsActivity activity : club.getActivities()) {
+            if (activity.getId().equals(selectedId)) return activity;
+        }
+        return null;
+    }
+
+    public void select(String activityId) {
+        selectedId = activityId;
+    }
+
+    public void setOnSelect(Runnable onSelect) {
+        this.onSelect = onSelect;
+    }
+}
