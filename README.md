@@ -1,4 +1,4 @@
-# ClubPulse - Part 2 (JavaFX GUI)
+# ClubPulse -  (JavaFX GUI)
 Sports Club Management System. The GUI for the club app (working title in the blueprint: ClubHub).
 Name: **ClubPulse**.
 
