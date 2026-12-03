@@ -9,23 +9,25 @@ import javafx.scene.text.FontWeight;
 
 /** All colours, fonts and text styles in one place. Change a colour here and the whole app follows. */
 public final class Theme {
-    public static final String NAVY = "#130b2b";
-    public static final String INK = "#23183d";
-    public static final String MUTED = "#6e6290";
-    public static final String LINE = "#ddd2f4";
-    public static final String BACKGROUND = "#f4f0ff";
+    public static final String NAVY = "#23193e";
+    public static final String INK = "#2b2439";
+    public static final String MUTED = "#777182";
+    public static final String LINE = "#ddd9e2";
+    public static final String BACKGROUND = "#efeee9";
     public static final String WHITE = "#ffffff";
-    public static final String CREAM = "#fbf4e4";
+    public static final String CREAM = "#f8f7f2";
     public static final String PITCH = "#5e8f0a";
-    public static final String ORANGE = "#6c3cff";
-    public static final String ORANGE_DARK = "#5628d6";
-    public static final String BLUE = "#6c3cff";
+    public static final String ORANGE = "#6e49d9";
+    public static final String ORANGE_DARK = "#5b38c5";
+    public static final String BLUE = "#6e49d9";
     public static final String TEAL = "#0b8f8a";
     public static final String PLUM = "#c2478f";
     public static final String GOLD = "#9a6b08";
     public static final String RED = "#c02a2a";
-    public static final String DEEP = "#23183d";
-    public static final String LILAC = "#8b75b5";
+    public static final String DEEP = "#23193e";
+    public static final String LILAC = "#23193e";
+    public static final String PALE_LILAC = "#f3ebfb";
+    public static final String SUBTITLE_LILAC = "#d8ccef";
     public static final String LIME = "#b8f34a";
 
     private Theme() {
