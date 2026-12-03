@@ -3,18 +3,23 @@ package clubpulse;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.Node;
+import javafx.scene.control.Label;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
 import javafx.scene.layout.Region;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 
-/** The green strip at the top of every page: title, one line of information and the main button. */
+/** The dark strip at the top of every page: title, one line of information and the main button. */
 public class Banner extends StackPane {
     public Banner(String title, String information, Node action) {
+        Label heading = Theme.colored(title, Theme.heavy(26), Theme.PALE_LILAC);
+        heading.setStyle("-fx-text-fill: " + Theme.PALE_LILAC + ";");
+        Label subtitle = Theme.colored(information, Theme.regular(13), Theme.SUBTITLE_LILAC);
+        subtitle.setStyle("-fx-text-fill: " + Theme.SUBTITLE_LILAC + ";");
         VBox words = new VBox(2,
-                Theme.colored(title, Theme.heavy(26), Theme.WHITE),
-                Theme.colored(information, Theme.regular(13), "#eee8ff"));
+                heading,
+                subtitle);
         words.setAlignment(Pos.CENTER_LEFT);
 
         Region space = new Region();
