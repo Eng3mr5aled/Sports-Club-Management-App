@@ -2,6 +2,7 @@ package clubpulse;
 
 import clubhub.*;
 
+import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.layout.FlowPane;
 import javafx.scene.layout.GridPane;
@@ -11,7 +12,7 @@ import javafx.scene.layout.VBox;
 
 import java.time.LocalDate;
 
-/** [S2] Search on the left, the chosen member's profile on the right. */
+/** [S2] Search on the left, the chosen member's interactive profile on the right. */
 public class MembersPage extends Page {
     private final MemberList list;
     private final VBox profile = new VBox();
@@ -24,6 +25,10 @@ public class MembersPage extends Page {
 
     public void select(String memberId) {
         list.select(memberId);
+    }
+
+    public void filterByPlan(String plan) {
+        list.filterByPlan(plan);
     }
 
     @Override
@@ -91,9 +96,26 @@ public class MembersPage extends Page {
             if (!a.getParticipants().contains(member)) continue;
             VBox words = new VBox(1, Theme.strong(a.getName()),
                     Theme.muted(Fmt.slot(a.getSchedule()) + ", " + a.getSchedule().getVenue()));
-            HBox line = row(10, grow(words), Theme.tag(a.getActivityType(), Theme.colorOf(a)));
-            line.setStyle(Theme.box("#f5ead0", Theme.LINE, 12) + " -fx-padding: 9 12 9 12;");
-            activities.getChildren().add(line);
+            ClickableBox actBox = new ClickableBox(row(10, grow(words),
+                    Theme.tag(a.getActivityType(), Theme.colorOf(a))));
+            actBox.setInnerPadding(9);
+            actBox.setOnChoose(() -> ActivityDetails.open(app, a));
+
+            StyledButton drop = StyledButton.danger("Cancel");
+            drop.compact(new Insets(6, 11, 6, 11), 10);
+            drop.setOnAction(e -> app.confirm("Cancel enrollment",
+                    "Remove " + member.getName() + " from " + a.getName() + "? The place becomes free.",
+                    "Cancel enrollment", () -> {
+                        try {
+                            club.cancelEnrollment(member.getId(), a.getId());
+                            refresh();
+                            app.toast("Removed " + member.getName() + " from " + a.getName());
+                        } catch (MemberNotFoundException ex) {
+                            app.showError(ex);
+                        }
+                    }));
+
+            activities.getChildren().add(row(8, grow(actBox), drop));
         }
         if (activities.getChildren().isEmpty()) {
             activities.getChildren().add(Theme.muted("Not enrolled in any activity."));

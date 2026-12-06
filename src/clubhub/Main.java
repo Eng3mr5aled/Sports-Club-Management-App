@@ -17,7 +17,9 @@ public class Main {
         title("Seed data");
         Coach ali = new Coach("C1", "Ali Hassan", "01012345678", "ali@clubhub.com", "Football", 150);
         Coach sara = new Coach("C2", "Sara Nabil", "01122334455", "sara@clubhub.com", "Swimming", 200);
-        club.addCoach(ali); club.addCoach(sara);
+        Coach mohamed = new Coach("C3", "Mohamed Nabil", "01102233567", "monabil@gmail.com", "Tennis", 250);
+
+        club.addCoach(ali); club.addCoach(sara);club.addCoach(mohamed);
 
         club.addMember(new StandardMember("M1", "Omar Samir", "01011112222", "omar@mail.com"));
         club.addMember(new PremiumMember("M2", "Laila Adel", "01233334444", "laila@mail.com", "L-12"));

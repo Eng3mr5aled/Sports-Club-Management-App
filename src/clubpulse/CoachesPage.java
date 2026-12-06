@@ -7,7 +7,7 @@ import javafx.scene.layout.FlowPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 
-/** [S3] The coaches, what they teach, and a form to add one. */
+/** [S3] The coaches, what they teach (clickable), timetable link, and a form to add one. */
 public class CoachesPage extends Page {
     public CoachesPage(MainPane app) {
         super(app);
@@ -34,17 +34,25 @@ public class CoachesPage extends Page {
         VBox sessions = new VBox(7);
         for (SportsActivity a : club.getActivitiesSorted()) {
             if (a.getCoach().equals(coach)) {
-                sessions.getChildren().add(new VBox(Theme.text(a.getName()),
-                        Theme.muted(Fmt.slot(a.getSchedule()))));
+                VBox info = new VBox(1, Theme.strong(a.getName()), Theme.muted(Fmt.slot(a.getSchedule())));
+                ClickableBox item = new ClickableBox(row(8, grow(info),
+                        Theme.colored("->", Theme.bold(11), Theme.MUTED)));
+                item.setInnerPadding(8);
+                item.setOnChoose(() -> ActivityDetails.open(app, a));
+                sessions.getChildren().add(item);
             }
         }
         if (sessions.getChildren().isEmpty()) sessions.getChildren().add(Theme.muted("No activities yet."));
+
+        StyledButton viewTimetable = StyledButton.secondary("View in timetable");
+        viewTimetable.setMaxWidth(Double.MAX_VALUE);
+        viewTimetable.setOnAction(e -> app.openTimetableForCoach(coach.getId()));
 
         Card card = new Card();
         card.getChildren().addAll(row(13, new Avatar(coach.getName(), 26), who),
                 fact("Hourly rate", Fmt.money(coach.getHourlyRate())),
                 new VBox(2, Theme.text(coach.getPhone()), Theme.text(coach.getEmail())),
-                Theme.heading("Teaches", 13.5), sessions);
+                Theme.heading("Teaches", 13.5), sessions, viewTimetable);
         return card;
     }
 

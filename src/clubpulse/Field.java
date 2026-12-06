@@ -1,5 +1,6 @@
 package clubpulse;
 
+import javafx.geometry.Insets;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
 import javafx.scene.layout.VBox;
@@ -8,6 +9,8 @@ import javafx.scene.layout.VBox;
 public class Field extends VBox {
     private final TextField input;
     private final Label error;
+    private boolean hasError;
+    private boolean highlightError;
 
     public Field(String caption, String prompt) {
         this(caption, new TextField(), prompt);
@@ -18,6 +21,7 @@ public class Field extends VBox {
         this.input = input;
         input.setPromptText(prompt);
         input.setFont(Theme.regular(13));
+        input.setPadding(new Insets(9, 12, 9, 12));
         error = Theme.colored("", Theme.regular(12), Theme.RED);
         error.setWrapText(true);
         if (!caption.isEmpty()) getChildren().add(Theme.colored(caption, Theme.bold(12), Theme.MUTED));
@@ -29,9 +33,10 @@ public class Field extends VBox {
     }
 
     private void updateStyle() {
-        String border = input.isFocused() ? Theme.ORANGE : "#cfc3ea";
-        input.setStyle(Theme.box(Theme.CREAM, border, 10) + " -fx-background-insets: 0; -fx-padding: 9 12 9 12;"
-                + " -fx-text-fill: " + Theme.INK + "; -fx-prompt-text-fill: #8a93a9;");
+        String border = (hasError || highlightError) ? Theme.RED
+                : input.isFocused() ? Theme.ORANGE : "#cfc3ea";
+        String bg = (hasError || highlightError) ? "#fff7f7" : Theme.CREAM;
+        Theme.styleBox(input, bg, border, 10);
     }
 
     public TextField getInput() {
@@ -49,14 +54,23 @@ public class Field extends VBox {
     public void clear() {
         input.clear();
         setError(null);
+        setHighlightError(false);
+    }
+
+    /** Highlights the field border in red without showing an extra message underneath. */
+    public void setHighlightError(boolean highlight) {
+        this.highlightError = highlight;
+        updateStyle();
     }
 
     /** Shows a message under the box, or removes it when the message is null. */
     public void setError(String message) {
         getChildren().remove(error);
+        hasError = message != null;
         if (message != null) {
             error.setText(message);
             getChildren().add(error);
         }
+        updateStyle();
     }
 }

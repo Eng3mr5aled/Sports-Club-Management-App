@@ -5,8 +5,11 @@ import clubhub.ClubManager;
 import javafx.application.Application;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
+import javafx.scene.image.Image;
 import javafx.scene.text.Font;
 import javafx.stage.Stage;
+
+import java.io.InputStream;
 
 /** The application: one Stage, one Scene. Pass --empty to start without demo data. */
 public class ClubPulseApp extends Application {
@@ -23,6 +26,10 @@ public class ClubPulseApp extends Application {
         }
         scene = new Scene(new LoginPane(this::showMain), 1200, 720);
         primaryStage.setTitle("ClubPulse - Sports Club Management");
+        InputStream iconStream = getClass().getResourceAsStream("/logo.png");
+        if (iconStream != null) {
+            primaryStage.getIcons().add(new Image(iconStream));
+        }
         primaryStage.setMinWidth(1080);
         primaryStage.setMinHeight(620);
         primaryStage.setScene(scene);
