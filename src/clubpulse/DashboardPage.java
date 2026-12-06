@@ -17,7 +17,7 @@ import java.time.LocalTime;
 import java.util.List;
 import java.util.Map;
 
-/** [S5] The first screen: totals, members per type, places per activity, next sessions, payments. */
+/** [S5] The first screen: clickable totals, members per type, places per activity, next sessions, payments. */
 public class DashboardPage extends Page {
     public DashboardPage(MainPane app) {
         super(app);
@@ -41,10 +41,14 @@ public class DashboardPage extends Page {
             if (e.isActive()) enrolled++;
         }
         HBox totals = new HBox(14,
-                total("Members", String.valueOf(club.getMembers().size()), Theme.PITCH),
-                total("Activities", String.valueOf(club.getActivities().size()), Theme.BLUE),
-                total("Active enrollments", String.valueOf(enrolled), Theme.PLUM),
-                total("Total revenue", Fmt.money(club.totalRevenue()), Theme.ORANGE));
+                total("Members", String.valueOf(club.getMembers().size()), Theme.PITCH,
+                        () -> app.show(MainPane.MEMBERS)),
+                total("Activities", String.valueOf(club.getActivities().size()), Theme.BLUE,
+                        () -> app.show(MainPane.ACTIVITIES)),
+                total("Active enrollments", String.valueOf(enrolled), Theme.PLUM,
+                        () -> app.show(MainPane.ENROLL)),
+                total("Total revenue", Fmt.money(club.totalRevenue()), Theme.ORANGE,
+                        () -> app.show(MainPane.HISTORY)));
 
         VBox left = new VBox(18, membersByType(), nextSessions());
         VBox right = new VBox(18, placesTaken(), latestPayments());
@@ -55,13 +59,16 @@ public class DashboardPage extends Page {
         getChildren().setAll(new Banner("Dashboard", line, register), totals, columns);
     }
 
-    private Card total(String caption, String value, String color) {
-        Card card = new Card();
-        card.setSpacing(4);
+    private ClickableBox total(String caption, String value, String color, Runnable onClick) {
         Label number = Theme.heading(value, 25);
         number.setMinWidth(Region.USE_PREF_SIZE); // money is never cut short
-        card.getChildren().addAll(new Rectangle(28, 4, Color.web(color)), number, Theme.muted(caption));
+        Label arrow = Theme.colored("->", Theme.bold(12), Theme.MUTED);
+        HBox top = row(8, new Rectangle(28, 4, Color.web(color)), space(), arrow);
+        VBox content = new VBox(4, top, number, Theme.muted(caption));
+        ClickableBox card = new ClickableBox(content);
+        card.setInnerPadding(16);
         card.setPrefWidth(200);
+        card.setOnChoose(onClick);
         return grow(card);
     }
 
@@ -72,14 +79,26 @@ public class DashboardPage extends Page {
             card.getChildren().add(Theme.muted("No members yet."));
             return card;
         }
+        int totalMembers = club.getMembers().size();
         MeterBar bar = new MeterBar();
-        VBox legend = new VBox(8);
+        StringBuilder tip = new StringBuilder();
+        VBox legend = new VBox(6);
         for (String plan : counts.keySet()) {
             int count = counts.get(plan);
-            bar.addPart((double) count / club.getMembers().size(), Theme.colorOfPlan(plan));
-            legend.getChildren().add(row(9, new Circle(5, Color.web(Theme.colorOfPlan(plan))),
-                    Theme.text(plan), space(), Theme.strong(String.valueOf(count))));
+            double share = (double) count / totalMembers;
+            bar.addPart(share, Theme.colorOfPlan(plan));
+            if (tip.length() > 0) tip.append("  |  ");
+            tip.append(plan).append(": ").append(count).append(" (").append(Math.round(share * 100)).append("%)");
+
+            ClickableBox planRow = new ClickableBox(row(9,
+                    new Circle(5, Color.web(Theme.colorOfPlan(plan))),
+                    Theme.text(plan), space(), Theme.strong(String.valueOf(count)),
+                    Theme.colored("->", Theme.bold(11), Theme.MUTED)));
+            planRow.setInnerPadding(8);
+            planRow.setOnChoose(() -> app.openMembersWithPlan(plan));
+            legend.getChildren().add(planRow);
         }
+        bar.setTooltipText(tip.toString());
         card.getChildren().addAll(bar, legend);
         return card;
     }
@@ -87,10 +106,16 @@ public class DashboardPage extends Page {
     private Card placesTaken() {
         Card card = new Card("Enrolled per activity");
         for (SportsActivity a : club.getActivitiesSorted()) {
-            MeterBar bar = new MeterBar((double) a.getEnrolledCount() / a.getCapacity(), Theme.colorOf(a));
+            double ratio = (double) a.getEnrolledCount() / a.getCapacity();
+            MeterBar bar = new MeterBar(ratio, Theme.colorOf(a));
+            bar.setTooltipText(a.getName() + ": " + a.getEnrolledCount() + " / " + a.getCapacity()
+                    + " places (" + Math.round(ratio * 100) + "%)");
             HBox count = row(6, Theme.strong(Fmt.places(a)));
             count.setAlignment(Pos.CENTER_RIGHT);
-            card.getChildren().add(row(12, width(Theme.text(a.getName()), 118), grow(bar), width(count, 56)));
+            ClickableBox item = new ClickableBox(row(12, width(Theme.text(a.getName()), 118), grow(bar), width(count, 56)));
+            item.setInnerPadding(8);
+            item.setOnChoose(() -> ActivityDetails.open(app, a));
+            card.getChildren().add(item);
         }
         if (club.getActivities().isEmpty()) card.getChildren().add(Theme.muted("No activities yet."));
         return card;
@@ -130,8 +155,18 @@ public class DashboardPage extends Page {
         for (int i = payments.size() - 1; i >= 0 && i >= payments.size() - 4; i--) {
             Payment p = payments.get(i);
             VBox words = new VBox(1, Theme.strong(p.getMember().getName()), Theme.muted(p.getDescription()));
-            card.getChildren().add(row(10, new Avatar(p.getMember().getName(), 15), grow(words),
-                    Theme.strong(Fmt.money(p.getAmount()))));
+            VBox amountBox = new VBox(1, Theme.strong(Fmt.money(p.getAmount())),
+                    Theme.colored("View receipt", Theme.bold(10.5), Theme.ORANGE));
+            amountBox.setAlignment(Pos.CENTER_RIGHT);
+            ClickableBox item = new ClickableBox(row(10, new Avatar(p.getMember().getName(), 15),
+                    grow(words), amountBox));
+            item.setInnerPadding(9);
+            item.setOnChoose(() -> {
+                StyledButton close = StyledButton.primary("Close");
+                close.setOnAction(e -> app.closePopup());
+                app.showDialog("Payment receipt", new ReceiptBox(p), close);
+            });
+            card.getChildren().add(item);
         }
         if (payments.isEmpty()) card.getChildren().add(Theme.muted("No payments yet."));
         return card;

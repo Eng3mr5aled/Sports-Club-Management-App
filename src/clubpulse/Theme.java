@@ -2,7 +2,17 @@ package clubpulse;
 
 import clubhub.*;
 
+import javafx.geometry.Insets;
 import javafx.scene.control.Label;
+import javafx.scene.effect.DropShadow;
+import javafx.scene.layout.Background;
+import javafx.scene.layout.BackgroundFill;
+import javafx.scene.layout.Border;
+import javafx.scene.layout.BorderStroke;
+import javafx.scene.layout.BorderStrokeStyle;
+import javafx.scene.layout.BorderWidths;
+import javafx.scene.layout.CornerRadii;
+import javafx.scene.layout.Region;
 import javafx.scene.paint.Color;
 import javafx.scene.text.Font;
 import javafx.scene.text.FontWeight;
@@ -45,6 +55,44 @@ public final class Theme {
         return Font.font("Manrope ExtraBold", size);
     }
 
+    public static Color parseColor(String color) {
+        if (color == null || color.equalsIgnoreCase("transparent")) {
+            return Color.TRANSPARENT;
+        }
+        return Color.web(color);
+    }
+
+    public static Background fill(String color, double radius) {
+        return new Background(new BackgroundFill(parseColor(color), new CornerRadii(radius), Insets.EMPTY));
+    }
+
+    public static Background fill(Color color, double radius) {
+        return new Background(new BackgroundFill(color, new CornerRadii(radius), Insets.EMPTY));
+    }
+
+    public static Border stroke(String color, double radius, double width) {
+        return new Border(new BorderStroke(
+                parseColor(color), BorderStrokeStyle.SOLID, new CornerRadii(radius), new BorderWidths(width)));
+    }
+
+    /** Pure JavaFX box styling (Background + Border, no CSS strings). */
+    public static void styleBox(Region node, String background, String border, double radius) {
+        styleBox(node, background, border, radius, 1.5);
+    }
+
+    public static void styleBox(Region node, String background, String border, double radius, double borderWidth) {
+        node.setBackground(fill(background, radius));
+        node.setBorder(stroke(border, radius, borderWidth));
+    }
+
+    public static DropShadow hoverShadow() {
+        return new DropShadow(14, 0, 4, Color.web(NAVY, 0.14));
+    }
+
+    public static DropShadow popupShadow() {
+        return new DropShadow(28, 0, 10, Color.web(NAVY, 0.28));
+    }
+
     private static Label label(String text, Font font, String color) {
         Label label = new Label(text);
         label.setFont(font);
@@ -78,12 +126,13 @@ public final class Theme {
     /** A small rounded tag, for example the membership type. */
     public static Label tag(String text, String color) {
         Label label = label(text, bold(11), color);
-        label.setStyle("-fx-background-color: " + color + "1f; -fx-background-radius: 20; -fx-padding: 3 9 3 9;");
+        label.setBackground(fill(Color.web(color, 0.12), 20));
+        label.setPadding(new Insets(3, 9, 3, 9));
         label.setMinWidth(Label.USE_PREF_SIZE);
         return label;
     }
 
-    /** Style string for a rounded box with a border. */
+    /** Legacy helper kept for untouched screens. Prefer styleBox() for pure JavaFX styling. */
     public static String box(String background, String border, int radius) {
         return "-fx-background-color: " + background + "; -fx-background-radius: " + radius
                 + "; -fx-border-color: " + border + "; -fx-border-radius: " + radius + "; -fx-border-width: 1.5;";

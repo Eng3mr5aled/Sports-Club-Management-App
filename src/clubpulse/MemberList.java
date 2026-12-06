@@ -3,17 +3,21 @@ package clubpulse;
 import clubhub.ClubManager;
 import clubhub.Member;
 
+import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.Node;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 
+import java.util.ArrayList;
 import java.util.List;
 
-/** [S2] A search box and the matching members. The list changes while you type. */
+/** [S2] A search box, plan filter chips, and the matching members. The list updates live while you type. */
 public class MemberList extends VBox {
     private final ClubManager club;
-    private final Field search = new Field("", "Search members by name");
+    private final Field search = new Field("", "Search by name, ID, phone, or email");
+    private final StyledButton clearBtn = StyledButton.secondary("x");
+    private final Chips planFilter = new Chips("All", "Standard", "Premium", "Student");
     private final VBox rows = new VBox(8);
     private String selectedId; // null while nobody is chosen
     private Runnable onSelect;
@@ -21,14 +25,55 @@ public class MemberList extends VBox {
     public MemberList(ClubManager club) {
         super(10);
         this.club = club;
-        // a listener on the text property runs on every change of the text
-        search.getInput().textProperty().addListener((observable, oldText, newText) -> refresh());
-        getChildren().addAll(search, rows);
+
+        clearBtn.compact(new Insets(7, 11, 7, 11), 10);
+        clearBtn.setVisible(false);
+        clearBtn.setManaged(false);
+        clearBtn.setOnAction(e -> {
+            search.clear();
+            search.getInput().requestFocus();
+        });
+
+        search.getInput().textProperty().addListener((observable, oldText, newText) -> {
+            boolean hasText = newText != null && !newText.trim().isEmpty();
+            clearBtn.setVisible(hasText);
+            clearBtn.setManaged(hasText);
+            refresh();
+        });
+
+        planFilter.select(0);
+        planFilter.setOnChange(this::refresh);
+
+        HBox searchRow = Page.row(6, Page.grow(search), clearBtn);
+        getChildren().addAll(searchRow, planFilter, rows);
+    }
+
+    public void filterByPlan(String plan) {
+        search.clear();
+        if ("Standard".equalsIgnoreCase(plan)) planFilter.select(1);
+        else if ("Premium".equalsIgnoreCase(plan)) planFilter.select(2);
+        else if ("Student".equalsIgnoreCase(plan)) planFilter.select(3);
+        else planFilter.select(0);
     }
 
     public void refresh() {
         rows.getChildren().clear();
-        List<Member> found = club.searchMembers(search.getText());
+        String q = search.getText().toLowerCase();
+        String chosenPlan = planFilter.getSelected() <= 0 ? null : planFilter.getValue();
+
+        List<Member> found = new ArrayList<>();
+        for (Member member : club.getMembers()) {
+            if (chosenPlan != null && !member.getMembershipType().equalsIgnoreCase(chosenPlan)) continue;
+            if (!q.isEmpty()) {
+                boolean match = member.getName().toLowerCase().contains(q)
+                        || member.getId().toLowerCase().contains(q)
+                        || member.getPhone().toLowerCase().contains(q)
+                        || member.getEmail().toLowerCase().contains(q);
+                if (!match) continue;
+            }
+            found.add(member);
+        }
+
         for (Member member : found) {
             VBox words = new VBox(1, Theme.strong(member.getName()), Theme.muted(member.getId() + ", " + member.getPhone()));
             HBox content = Page.row(10, new Avatar(member.getName(), 17), Page.grow(words),
@@ -48,7 +93,7 @@ public class MemberList extends VBox {
         if (found.isEmpty()) {
             rows.getChildren().add(Theme.muted(club.getMembers().isEmpty()
                     ? "No members yet. Use Register member to add the first one."
-                    : "No member has \"" + search.getText() + "\" in their name."));
+                    : "No matching members found."));
         }
     }
 
@@ -62,6 +107,7 @@ public class MemberList extends VBox {
 
     public void select(String memberId) {
         search.clear();
+        planFilter.select(0);
         selectedId = memberId;
     }
 
