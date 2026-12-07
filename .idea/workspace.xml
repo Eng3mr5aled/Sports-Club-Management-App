@@ -6,27 +6,10 @@
   <component name="ChangeListManager">
     <list default="true" id="4e534389-83fd-45f7-bfb4-d0f8a135ec2a" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/resources/clubpulse-logo.png" beforeDir="false" afterPath="$PROJECT_DIR$/resources/clubpulse-logo.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/resources/logo.png" beforeDir="false" afterPath="$PROJECT_DIR$/resources/logo.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/clubhub/Main.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/clubhub/Main.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/clubpulse/ActivitiesPage.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/clubpulse/ActivitiesPage.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/clubpulse/ActivityDetails.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/clubpulse/ActivityDetails.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/clubpulse/ActivityForm.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/clubpulse/ActivityForm.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/clubpulse/ClickableBox.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/clubpulse/ClickableBox.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/clubpulse/ClubPulseApp.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/clubpulse/ClubPulseApp.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/clubpulse/CoachesPage.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/clubpulse/CoachesPage.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/clubpulse/DashboardPage.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/clubpulse/DashboardPage.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/clubpulse/Field.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/clubpulse/Field.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/clubpulse/LoginPane.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/clubpulse/LoginPane.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/clubpulse/LogoMark.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/clubpulse/LogoMark.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/clubpulse/MainPane.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/clubpulse/MainPane.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/clubpulse/MemberList.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/clubpulse/MemberList.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/clubpulse/MembersPage.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/clubpulse/MembersPage.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/clubpulse/MeterBar.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/clubpulse/MeterBar.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/clubpulse/StyledButton.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/clubpulse/StyledButton.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/clubpulse/Theme.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/clubpulse/Theme.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/clubpulse/TimetablePage.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/clubpulse/TimetablePage.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/clubpulse/LoginPane.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/clubpulse/LoginPane.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/clubpulse/SeedData.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/clubpulse/SeedData.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -57,61 +40,61 @@
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.0000000001668294" />
-      <entry key="MS500" value="1.02193666435901" />
-      <entry key="S2" value="2.797530906467329" />
-      <entry key="S5" value="8.637217497959817" />
-      <entry key="S10" value="17.528065533577465" />
-      <entry key="S30" value="34.859689364563785" />
-      <entry key="S60" value="43.00464513157841" />
-      <entry key="M2" value="48.123864450858626" />
-      <entry key="M5" value="54.28929053087299" />
-      <entry key="M10" value="64.83628258289082" />
-      <entry key="M15" value="77.57323616722807" />
-      <entry key="M30" value="126.50715327162916" />
-      <entry key="H1" value="204.46287939431875" />
-      <entry key="H2" value="278.45817130264703" />
-      <entry key="H4" value="330.09638080591924" />
-      <entry key="D1" value="383.12273294804453" />
-      <entry key="W1" value="393.27525907865567" />
+      <entry key="MS100" value="1.009795932697331" />
+      <entry key="MS500" value="2.0558450098783" />
+      <entry key="S2" value="6.941369375094145" />
+      <entry key="S5" value="13.758944097863564" />
+      <entry key="S10" value="20.884693140437932" />
+      <entry key="S30" value="32.37500288204649" />
+      <entry key="S60" value="47.33910768761138" />
+      <entry key="M2" value="83.020078776192" />
+      <entry key="M5" value="154.9965549638626" />
+      <entry key="M10" value="211.98017507088622" />
+      <entry key="M15" value="245.2948204653038" />
+      <entry key="M30" value="315.45146471170267" />
+      <entry key="H1" value="409.7288472593564" />
+      <entry key="H2" value="501.67774493915573" />
+      <entry key="H4" value="568.3352084164336" />
+      <entry key="D1" value="638.9079214488828" />
+      <entry key="W1" value="652.6568927874525" />
     </decayedCancelled>
     <decayedSelected>
       <entry key="MS100" value="0.0" />
-      <entry key="MS500" value="0.0" />
-      <entry key="S2" value="1.3096049716831723E-155" />
-      <entry key="S5" value="1.9013707981234505E-62" />
-      <entry key="S10" value="2.328625147830532E-31" />
-      <entry key="S30" value="1.2976146495151598E-10" />
-      <entry key="S60" value="2.1117327837345522E-5" />
-      <entry key="M2" value="0.008914684168654525" />
-      <entry key="M5" value="0.3445499556504491" />
-      <entry key="M10" value="1.174281107616374" />
-      <entry key="M15" value="1.7814535478149693" />
-      <entry key="M30" value="2.7884772131968965" />
-      <entry key="H1" value="3.6235350088833975" />
-      <entry key="H2" value="4.214245779554304" />
-      <entry key="H4" value="4.5772588002682655" />
-      <entry key="D1" value="4.924812747927645" />
-      <entry key="W1" value="4.989134566999563" />
+      <entry key="MS500" value="1.0777508660611471E-250" />
+      <entry key="S2" value="3.22203011391637E-63" />
+      <entry key="S5" value="1.00751573624932E-25" />
+      <entry key="S10" value="3.174138837935915E-13" />
+      <entry key="S30" value="6.821428107076196E-5" />
+      <entry key="S60" value="0.008259193749555745" />
+      <entry key="M2" value="0.09088867059573763" />
+      <entry key="M5" value="0.4045601778223326" />
+      <entry key="M10" value="0.9116141372556144" />
+      <entry key="M15" value="1.431749260771785" />
+      <entry key="M30" value="2.6069577866651237" />
+      <entry key="H1" value="3.7976023881589582" />
+      <entry key="H2" value="4.714258922608083" />
+      <entry key="H4" value="5.299980318816673" />
+      <entry key="D1" value="5.874192518120226" />
+      <entry key="W1" value="5.9817858437522595" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="0.9659363290794287" />
-      <entry key="MS500" value="1.0147188698300182" />
-      <entry key="S2" value="2.79093293057892" />
-      <entry key="S5" value="8.628979861408004" />
-      <entry key="S10" value="17.519703566642736" />
-      <entry key="S30" value="34.854110788061796" />
-      <entry key="S60" value="43.00121610535931" />
-      <entry key="M2" value="48.13074194046664" />
-      <entry key="M5" value="54.63134098211321" />
-      <entry key="M10" value="66.00726125193482" />
-      <entry key="M15" value="79.35145473317993" />
-      <entry key="M30" value="129.29307026407213" />
-      <entry key="H1" value="208.08468534525173" />
-      <entry key="H2" value="282.6713789666138" />
-      <entry key="H4" value="334.67306477059384" />
-      <entry key="D1" value="388.0474407515363" />
-      <entry key="W1" value="398.2643784087584" />
+      <entry key="MS100" value="0.9686146897957011" />
+      <entry key="MS500" value="2.038777133487714" />
+      <entry key="S2" value="6.926772007153267" />
+      <entry key="S5" value="13.747141457241023" />
+      <entry key="S10" value="20.87562710846177" />
+      <entry key="S30" value="32.37032590441556" />
+      <entry key="S60" value="47.34371982526251" />
+      <entry key="M2" value="83.10706748969467" />
+      <entry key="M5" value="155.39732816257657" />
+      <entry key="M10" value="212.8883970954943" />
+      <entry key="M15" value="246.72335399266763" />
+      <entry key="M30" value="318.0557156259345" />
+      <entry key="H1" value="413.52449431988225" />
+      <entry key="H2" value="506.39077793290284" />
+      <entry key="H4" value="573.6344931415796" />
+      <entry key="D1" value="644.7819841709106" />
+      <entry key="W1" value="658.6386597125958" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -123,32 +106,32 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent"><![CDATA[{
-  "keyToString": {
-    "Application.ClubPulseApp.executor": "Run",
-    "Maven.clubix [org.openjfx:javafx-maven-plugin:0.0.8:run].executor": "Run",
-    "ModuleVcsDetector.initialDetectionPerformed": "true",
-    "RunOnceActivity.MCP Project settings loaded": "true",
-    "RunOnceActivity.ShowReadmeOnStart": "true",
-    "RunOnceActivity.git.unshallow": "true",
-    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
-    "codeWithMe.voiceChat.enabledByDefault": "false",
-    "com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1": "true",
-    "git-widget-placeholder": "new__gui",
-    "junie.onboarding.icon.badge.shown": "true",
-    "kotlin-language-version-configured": "true",
-    "node.js.detected.package.eslint": "true",
-    "node.js.detected.package.tslint": "true",
-    "node.js.selected.package.eslint": "(autodetect)",
-    "node.js.selected.package.tslint": "(autodetect)",
-    "nodejs_package_manager_path": "npm",
-    "project.structure.last.edited": "Global Libraries",
-    "project.structure.proportion": "0.0",
-    "project.structure.side.proportion": "0.2",
-    "settings.editor.selected.configurable": "preferences.keymap",
-    "to.speed.mode.migration.done": "true"
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;Application.ClubPulseApp.executor&quot;: &quot;Run&quot;,
+    &quot;Maven.clubix [org.openjfx:javafx-maven-plugin:0.0.8:run].executor&quot;: &quot;Run&quot;,
+    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.MCP Project settings loaded&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
+    &quot;codeWithMe.voiceChat.enabledByDefault&quot;: &quot;false&quot;,
+    &quot;com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1&quot;: &quot;true&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;logo&quot;,
+    &quot;junie.onboarding.icon.badge.shown&quot;: &quot;true&quot;,
+    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;project.structure.last.edited&quot;: &quot;Global Libraries&quot;,
+    &quot;project.structure.proportion&quot;: &quot;0.0&quot;,
+    &quot;project.structure.side.proportion&quot;: &quot;0.2&quot;,
+    &quot;settings.editor.selected.configurable&quot;: &quot;preferences.keymap&quot;,
+    &quot;to.speed.mode.migration.done&quot;: &quot;true&quot;
   }
-}]]></component>
+}</component>
   <component name="SharedIndexes">
     <attachedChunks>
       <set>

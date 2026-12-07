@@ -138,7 +138,7 @@ public class MainPane extends StackPane {
 
         StyledButton signOut = StyledButton.onDark("Sign out");
         signOut.setOnAction(e -> onSignOut.run());
-        HBox bar = new HBox(12, new LogoMark(36), Theme.colored("ClubPulse", Theme.heavy(20), Theme.WHITE),
+        HBox bar = new HBox(12, new LogoMark(42), Theme.colored("ClubPulse", Theme.heavy(20), Theme.WHITE),
                 leftSpace, globalSearch, rightSpace,
                 clock, new Rectangle(1, 24, Color.web("#4b3a7a")), new Avatar("Admin", 15),
                 Theme.colored(LoginPane.USER, Theme.bold(12.5), Theme.WHITE), signOut);

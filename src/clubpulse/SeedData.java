@@ -17,7 +17,8 @@ public final class SeedData {
         Coach ali = new Coach("C1", "Ali Hassan", "01012345678", "ali@clubpulse.com", "Football", 150);
         Coach sara = new Coach("C2", "Sara Nabil", "01122334455", "sara@clubpulse.com", "Swimming", 200);
         Coach nour = new Coach("C3", "Nour Fathy", "01299887766", "nour@clubpulse.com", "Fitness", 120);
-        club.addCoach(ali); club.addCoach(sara); club.addCoach(nour);
+        Coach mohamed = new Coach("C4", "Mohamed Nabil", "01102233567", "monabil@gmail.com", "Tennis", 250);
+        club.addCoach(ali); club.addCoach(sara); club.addCoach(nour); club.addCoach(mohamed);
 
         club.addMember(new StandardMember("M1", "Omar Samir", "01011112222", "omar@mail.com"));
         club.addMember(new PremiumMember("M2", "Laila Adel", "01233334444", "laila@mail.com", "L-12"));
