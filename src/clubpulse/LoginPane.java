@@ -27,7 +27,7 @@ public class LoginPane extends VBox {
     public LoginPane(Runnable onSuccess) {
         setBackground(Theme.fill(Theme.WHITE, 0));
 
-        HBox brand = new HBox(10, new LogoMark(38), Theme.heading("ClubPulse", 22));
+        HBox brand = new HBox(10, new LogoMark(44), Theme.heading("ClubPulse", 22));
         brand.setAlignment(Pos.CENTER_LEFT);
         Region headerSpacer = new Region();
         HBox.setHgrow(headerSpacer, Priority.ALWAYS);

@@ -49,7 +49,7 @@ public class MembersPage extends Page {
         if (member == null) {
             card.setAlignment(Pos.CENTER);
             card.setMinHeight(300);
-            card.getChildren().addAll(new LogoMark(54), Theme.heading("No member chosen", 17),
+            card.getChildren().addAll(new LogoMark(60), Theme.heading("No member chosen", 17),
                     Theme.muted("Choose a member from the list to see their profile."));
             profile.getChildren().setAll(card);
             return;
