@@ -28,6 +28,16 @@ public class ClubManager {
             if (m.getName().toLowerCase().contains(text.toLowerCase())) r.add(m);
         return r;
     }
+    public List<Member> getMembersSorted(Comparator<? super Member> cmp) {
+        List<Member> l = new ArrayList<>(members.values());
+        Sorter.sort(l, cmp);
+        return l;
+    }
+    public List<Coach> getCoachesSorted(Comparator<? super Coach> cmp) {
+        List<Coach> l = new ArrayList<>(coaches.values());
+        Sorter.sort(l, cmp);
+        return l;
+    }
 
     // ---- activities ----
     public void addActivity(SportsActivity a) throws ScheduleConflictException {
@@ -88,6 +98,11 @@ public class ClubManager {
         List<Payment> r = new ArrayList<>();
         for (Payment p : payments) if (p.getMember().equals(m)) r.add(p);
         return r;
+    }
+    public List<Payment> getPaymentsSorted(Comparator<? super Payment> cmp) {
+        List<Payment> l = new ArrayList<>(payments);
+        Sorter.sort(l, cmp);
+        return l;
     }
 
     // ---- reports ----

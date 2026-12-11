@@ -2,28 +2,26 @@ package clubpulse;
 
 import clubhub.*;
 
-import javafx.scene.control.Label;
 import javafx.scene.layout.FlowPane;
 import javafx.scene.layout.HBox;
-import javafx.scene.layout.Region;
 import javafx.scene.layout.VBox;
 
 import java.util.List;
 
-/** [S1] All activities as cards, with live search, available-only toggle, type filter, and sort order. */
+/** [S1] All activities as cards, with live search, available-only toggle, type filter, and Sort button. */
 public class ActivitiesPage extends Page {
     private final Field search = new Field("", "Search by name, coach, or venue");
     private final Chips filter = new Chips("All", "Group class", "Personal training", "Tournament");
-    private final Chips order = new Chips("Time", "Fee", "Name");
+    private final SortButton sortBtn = new SortButton(true);
     private final StyledButton availableOnlyBtn = StyledButton.secondary("Available only");
     private boolean availableOnly = false;
 
     public ActivitiesPage(MainPane app) {
         super(app);
         filter.select(0);
-        order.select(0);
+        sortBtn.select(SortMode.TIME_ASC);
         filter.setOnChange(this::refresh);
-        order.setOnChange(this::refresh);
+        sortBtn.setOnChange(this::refresh);
         search.getInput().textProperty().addListener((obs, o, n) -> refresh());
         search.setPrefWidth(260);
         availableOnlyBtn.setOnAction(e -> {
@@ -42,10 +40,7 @@ public class ActivitiesPage extends Page {
         StyledButton add = StyledButton.primary("Add activity");
         add.setOnAction(e -> ActivityForm.open(app, "Add activity", null));
 
-        List<SportsActivity> activities;
-        if (order.getSelected() == 1) activities = club.getActivitiesSorted(Sorter.BY_FEE);
-        else if (order.getSelected() == 2) activities = club.getActivitiesSorted(Sorter.BY_NAME);
-        else activities = club.getActivitiesSorted();
+        List<SportsActivity> activities = club.getActivitiesSorted(sortBtn.activityComparator());
 
         FlowPane cards = new FlowPane(14, 14);
         for (SportsActivity a : activities) {
@@ -57,13 +52,10 @@ public class ActivitiesPage extends Page {
                     : "No activities match the current search or filters."));
         }
 
-        Label sortLabel = Theme.muted("Sort by");
-        sortLabel.setMinWidth(Region.USE_PREF_SIZE);
         String count = activities.size() == 1 ? "1 activity" : activities.size() + " activities";
-        filter.setPrefWrapLength(420);
-        order.setPrefWrapLength(220);
+        filter.setPrefWrapLength(520);
 
-        HBox searchBar = row(10, grow(search), availableOnlyBtn, sortLabel, order);
+        HBox searchBar = row(10, grow(search), availableOnlyBtn, sortBtn);
         getChildren().setAll(new Banner("Activities", count + " in the club. Choose one to see who is in it.", add),
                 searchBar,
                 filter,

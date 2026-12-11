@@ -7,10 +7,13 @@ import javafx.scene.layout.FlowPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 
-/** [S3] The coaches, what they teach (clickable), timetable link, and a form to add one. */
+/** [S3] The coaches, what they teach (clickable), timetable link, Sort button, and a form to add one. */
 public class CoachesPage extends Page {
+    private final SortButton sortBtn = new SortButton();
+
     public CoachesPage(MainPane app) {
         super(app);
+        sortBtn.setOnChange(this::refresh);
     }
 
     @Override
@@ -19,14 +22,16 @@ public class CoachesPage extends Page {
         add.setOnAction(e -> openForm());
 
         FlowPane cards = new FlowPane(14, 14);
-        for (Coach coach : club.getCoaches()) {
+        for (Coach coach : club.getCoachesSorted(sortBtn.personComparator())) {
             cards.getChildren().add(third(card(coach), cards));
         }
         if (club.getCoaches().isEmpty()) {
             cards.getChildren().add(Theme.muted("No coaches yet. Use Add coach to create the first one."));
         }
         String count = club.getCoaches().size() == 1 ? "1 coach" : club.getCoaches().size() + " coaches";
-        getChildren().setAll(new Banner("Coaches", count + " work at the club.", add), cards);
+        getChildren().setAll(new Banner("Coaches", count + " work at the club.", add),
+                row(10, space(), sortBtn),
+                cards);
     }
 
     private Card card(Coach coach) {

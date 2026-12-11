@@ -6,10 +6,74 @@
   <component name="ChangeListManager">
     <list default="true" id="4e534389-83fd-45f7-bfb4-d0f8a135ec2a" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/pom.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/clubpulse/LoginPane.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/clubpulse/LoginPane.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/clubpulse/MainPane.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/clubpulse/MainPane.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/clubpulse/MembersPage.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/clubpulse/MembersPage.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/assets/OldClubPulseApp-simple-version.txt" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/assets/clubpulse-logo-original.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/assets/clubpulse-logo.png" beforeDir="false" afterPath="$PROJECT_DIR$/assets/clubpulse-logo.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/assets/logo-wordmark.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/assets/logo.png" beforeDir="false" afterPath="$PROJECT_DIR$/assets/logo.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/assets/screenshots-clubpulse/01-login.png" beforeDir="false" afterPath="$PROJECT_DIR$/assets/screenshots-clubpulse/01-login.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/assets/screenshots-clubpulse/02-dashboard.png" beforeDir="false" afterPath="$PROJECT_DIR$/assets/screenshots-clubpulse/02-dashboard.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/assets/screenshots-clubpulse/03-activities.png" beforeDir="false" afterPath="$PROJECT_DIR$/assets/screenshots-clubpulse/03-activities.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/assets/screenshots-clubpulse/04-weeklytimetable.png" beforeDir="false" afterPath="$PROJECT_DIR$/assets/screenshots-clubpulse/04-weeklytimetable.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/assets/screenshots-clubpulse/05-coaches.png" beforeDir="false" afterPath="$PROJECT_DIR$/assets/screenshots-clubpulse/05-coaches.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/assets/screenshots-clubpulse/06-members.png" beforeDir="false" afterPath="$PROJECT_DIR$/assets/screenshots-clubpulse/06-members.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/assets/screenshots-clubpulse/07-registermember.png" beforeDir="false" afterPath="$PROJECT_DIR$/assets/screenshots-clubpulse/07-registermember.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/assets/screenshots-clubpulse/08-enroll.png" beforeDir="false" afterPath="$PROJECT_DIR$/assets/screenshots-clubpulse/08-enroll.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/assets/screenshots-clubpulse/09-payments.png" beforeDir="false" afterPath="$PROJECT_DIR$/assets/screenshots-clubpulse/09-payments.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/assets/screenshots-clubpulse/10-paymenthistory.png" beforeDir="false" afterPath="$PROJECT_DIR$/assets/screenshots-clubpulse/10-paymenthistory.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/assets/screenshots-clubpulse/11-activity-details.png" beforeDir="false" afterPath="$PROJECT_DIR$/assets/screenshots-clubpulse/11-activity-details.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/assets/screenshots-clubpulse/12-member-profile.png" beforeDir="false" afterPath="$PROJECT_DIR$/assets/screenshots-clubpulse/12-member-profile.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/assets/screenshots-clubpulse/13-enroll-selected.png" beforeDir="false" afterPath="$PROJECT_DIR$/assets/screenshots-clubpulse/13-enroll-selected.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/assets/screenshots-clubpulse/14-payment-receipt.png" beforeDir="false" afterPath="$PROJECT_DIR$/assets/screenshots-clubpulse/14-payment-receipt.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/assets/screenshots-clubpulse/15-add-slot-dialog.png" beforeDir="false" afterPath="$PROJECT_DIR$/assets/screenshots-clubpulse/15-add-slot-dialog.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/assets/screenshots-clubpulse/16-add-activity-dialog.png" beforeDir="false" afterPath="$PROJECT_DIR$/assets/screenshots-clubpulse/16-add-activity-dialog.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/assets/screenshots-clubpulse/17-timetable-clash.png" beforeDir="false" afterPath="$PROJECT_DIR$/assets/screenshots-clubpulse/17-timetable-clash.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/assets/screenshots-clubpulse/18-clash-in-form.png" beforeDir="false" afterPath="$PROJECT_DIR$/assets/screenshots-clubpulse/18-clash-in-form.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/resources/style.css" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/clubhub/ClubManager.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/clubhub/ClubManager.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/clubhub/Payment.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/clubhub/Payment.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/clubhub/Person.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/clubhub/Person.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/clubhub/Sorter.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/clubhub/Sorter.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/clubhub/SportsActivity.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/clubhub/SportsActivity.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/clubpulse/ActivitiesPage.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/clubpulse/ActivitiesPage.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/clubpulse/ActivityList.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/clubpulse/ActivityList.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/clubpulse/CoachesPage.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/clubpulse/CoachesPage.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/clubpulse/DashboardPage.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/clubpulse/DashboardPage.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/clubpulse/HistoryPage.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/clubpulse/HistoryPage.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/clubpulse/MemberList.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/clubpulse/MemberList.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/clubpulse/SeedData.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/clubpulse/SeedData.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/clubpulse/TimetablePage.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/clubpulse/TimetablePage.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/clubhub/ClubManager.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/clubhub/ClubManager.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/clubhub/Payment.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/clubhub/Payment.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/clubhub/Person.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/clubhub/Person.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/clubhub/Sorter.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/clubhub/Sorter.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/clubhub/SportsActivity.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/clubhub/SportsActivity.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/clubpulse/ActivitiesPage.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/clubpulse/ActivitiesPage.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/clubpulse/ActivityList.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/clubpulse/ActivityList.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/clubpulse/CoachesPage.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/clubpulse/CoachesPage.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/clubpulse/DashboardPage.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/clubpulse/DashboardPage.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/clubpulse/HistoryPage.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/clubpulse/HistoryPage.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/clubpulse/MemberList.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/clubpulse/MemberList.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/clubpulse/SeedData.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/clubpulse/SeedData.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/clubpulse/TimetablePage.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/clubpulse/TimetablePage.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/style.css" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/maven-status/maven-compiler-plugin/testCompile/default-testCompile/inputFiles.lst" beforeDir="false" afterPath="$PROJECT_DIR$/target/maven-status/maven-compiler-plugin/testCompile/default-testCompile/inputFiles.lst" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/surefire-reports/TEST-clubhub.ActivityFeeTest.xml" beforeDir="false" afterPath="$PROJECT_DIR$/target/surefire-reports/TEST-clubhub.ActivityFeeTest.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/surefire-reports/TEST-clubhub.ClubManagerTest.xml" beforeDir="false" afterPath="$PROJECT_DIR$/target/surefire-reports/TEST-clubhub.ClubManagerTest.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/surefire-reports/TEST-clubhub.EnrollmentTest.xml" beforeDir="false" afterPath="$PROJECT_DIR$/target/surefire-reports/TEST-clubhub.EnrollmentTest.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/surefire-reports/TEST-clubhub.MembershipTest.xml" beforeDir="false" afterPath="$PROJECT_DIR$/target/surefire-reports/TEST-clubhub.MembershipTest.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/surefire-reports/TEST-clubhub.PaymentTest.xml" beforeDir="false" afterPath="$PROJECT_DIR$/target/surefire-reports/TEST-clubhub.PaymentTest.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/surefire-reports/TEST-clubhub.ScheduleTest.xml" beforeDir="false" afterPath="$PROJECT_DIR$/target/surefire-reports/TEST-clubhub.ScheduleTest.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/surefire-reports/TEST-clubhub.SorterTest.xml" beforeDir="false" afterPath="$PROJECT_DIR$/target/surefire-reports/TEST-clubhub.SorterTest.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/surefire-reports/clubhub.ActivityFeeTest.txt" beforeDir="false" afterPath="$PROJECT_DIR$/target/surefire-reports/clubhub.ActivityFeeTest.txt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/surefire-reports/clubhub.ClubManagerTest.txt" beforeDir="false" afterPath="$PROJECT_DIR$/target/surefire-reports/clubhub.ClubManagerTest.txt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/surefire-reports/clubhub.EnrollmentTest.txt" beforeDir="false" afterPath="$PROJECT_DIR$/target/surefire-reports/clubhub.EnrollmentTest.txt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/surefire-reports/clubhub.MembershipTest.txt" beforeDir="false" afterPath="$PROJECT_DIR$/target/surefire-reports/clubhub.MembershipTest.txt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/surefire-reports/clubhub.PaymentTest.txt" beforeDir="false" afterPath="$PROJECT_DIR$/target/surefire-reports/clubhub.PaymentTest.txt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/surefire-reports/clubhub.ScheduleTest.txt" beforeDir="false" afterPath="$PROJECT_DIR$/target/surefire-reports/clubhub.ScheduleTest.txt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/surefire-reports/clubhub.SorterTest.txt" beforeDir="false" afterPath="$PROJECT_DIR$/target/surefire-reports/clubhub.SorterTest.txt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/test-classes/clubhub/SorterTest.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/test-classes/clubhub/SorterTest.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/test/clubhub/SorterTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/test/clubhub/SorterTest.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -40,61 +104,61 @@
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="9.148255532505651E-7" />
-      <entry key="MS500" value="0.061982295671143495" />
-      <entry key="S2" value="0.49927948543992634" />
-      <entry key="S5" value="0.8486265987958965" />
-      <entry key="S10" value="1.4745215115924024" />
-      <entry key="S30" value="3.102879320651669" />
-      <entry key="S60" value="4.567126947071424" />
-      <entry key="M2" value="11.501263147907936" />
-      <entry key="M5" value="59.38853183809061" />
-      <entry key="M10" value="132.6204833876467" />
-      <entry key="M15" value="182.38180187984483" />
-      <entry key="M30" value="278.28142346945157" />
-      <entry key="H1" value="392.00022472455976" />
-      <entry key="H2" value="499.2325762664641" />
-      <entry key="H4" value="576.775197634778" />
-      <entry key="D1" value="659.1565879917192" />
-      <entry key="W1" value="675.2547967667233" />
+      <entry key="MS100" value="4.11143059346219E-5" />
+      <entry key="MS500" value="0.13267795309742114" />
+      <entry key="S2" value="0.6695233077995217" />
+      <entry key="S5" value="2.5767488617053416" />
+      <entry key="S10" value="7.193398013292415" />
+      <entry key="S30" value="18.15470024931561" />
+      <entry key="S60" value="24.808652782897237" />
+      <entry key="M2" value="33.927217130074425" />
+      <entry key="M5" value="79.54431338083211" />
+      <entry key="M10" value="152.32808574171762" />
+      <entry key="M15" value="203.05337490784555" />
+      <entry key="M30" value="301.233982842689" />
+      <entry key="H1" value="417.066745990297" />
+      <entry key="H2" value="526.1016874649588" />
+      <entry key="H4" value="604.9695797409515" />
+      <entry key="D1" value="688.8131104012427" />
+      <entry key="W1" value="705.2045406831315" />
     </decayedCancelled>
     <decayedSelected>
       <entry key="MS100" value="1.0" />
       <entry key="MS500" value="1.0" />
-      <entry key="S2" value="1.0" />
-      <entry key="S5" value="1.0" />
-      <entry key="S10" value="1.0" />
-      <entry key="S30" value="1.000000000333206" />
-      <entry key="S60" value="1.0000182539305118" />
-      <entry key="M2" value="1.0042728644974137" />
-      <entry key="M5" value="1.1190876922319626" />
-      <entry key="M10" value="1.4945986486576555" />
-      <entry key="M15" value="1.9524193643851417" />
-      <entry key="M30" value="3.12625145352501" />
-      <entry key="H1" value="4.4296500167025705" />
-      <entry key="H2" value="5.480057498212632" />
-      <entry key="H4" value="6.166653479236113" />
-      <entry key="D1" value="6.849301697368687" />
-      <entry key="W1" value="6.9781582896857115" />
+      <entry key="S2" value="1.000000000248937" />
+      <entry key="S5" value="1.0001440243133406" />
+      <entry key="S10" value="1.0120010130130992" />
+      <entry key="S30" value="1.2289492906863624" />
+      <entry key="S60" value="1.4784951923846732" />
+      <entry key="M2" value="1.69468281224581" />
+      <entry key="M5" value="1.9656907013591787" />
+      <entry key="M10" value="2.3883902346419523" />
+      <entry key="M15" value="2.8587932347028855" />
+      <entry key="M30" value="4.050372626702108" />
+      <entry key="H1" value="5.375562669807445" />
+      <entry key="H2" value="6.446498173585685" />
+      <entry key="H4" value="7.14774249762445" />
+      <entry key="D1" value="7.845796478108919" />
+      <entry key="W1" value="7.977648011571683" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="2.9294844976129213E-4" />
-      <entry key="MS500" value="0.2532955556719514" />
-      <entry key="S2" value="1.1543942584110096" />
-      <entry key="S5" value="1.6914418728560676" />
-      <entry key="S10" value="2.3908991084203635" />
-      <entry key="S30" value="4.072658138410233" />
-      <entry key="S60" value="5.5514875914215365" />
-      <entry key="M2" value="12.497288683627646" />
-      <entry key="M5" value="60.503161540017324" />
-      <entry key="M10" value="134.11153822795524" />
-      <entry key="M15" value="184.33093800572826" />
-      <entry key="M30" value="281.4048904682677" />
-      <entry key="H1" value="396.4278192556186" />
-      <entry key="H2" value="504.7113236081674" />
-      <entry key="H4" value="582.9411003703677" />
-      <entry key="D1" value="666.0057483232728" />
-      <entry key="W1" value="682.2329344175987" />
+      <entry key="MS100" value="1.4099195718189758E-4" />
+      <entry key="MS500" value="0.2572840864198632" />
+      <entry key="S2" value="1.2522860801043265" />
+      <entry key="S5" value="3.3775197680777866" />
+      <entry key="S10" value="8.092378572336298" />
+      <entry key="S30" value="19.33028896537787" />
+      <entry key="S60" value="26.253631337717465" />
+      <entry key="M2" value="35.602185493919" />
+      <entry key="M5" value="81.50026087225967" />
+      <entry key="M10" value="154.7101818335644" />
+      <entry key="M15" value="205.9070284772023" />
+      <entry key="M30" value="305.2806253376569" />
+      <entry key="H1" value="422.4397700405192" />
+      <entry key="H2" value="532.5466289861185" />
+      <entry key="H4" value="612.1164464364817" />
+      <entry key="D1" value="696.6587443450231" />
+      <entry key="W1" value="713.1821650226491" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -106,37 +170,39 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent"><![CDATA[{
-  "keyToString": {
-    "Application.ClubPulseApp.executor": "Run",
-    "JUnit.test in clubix.executor": "Run",
-    "JUnit.test.java.clubhub in clubix.executor": "Run",
-    "Maven.clubix [org.openjfx:javafx-maven-plugin:0.0.8:jlink].executor": "Run",
-    "Maven.clubix [org.openjfx:javafx-maven-plugin:0.0.8:run].executor": "Run",
-    "Maven.clubix [test].executor": "Run",
-    "ModuleVcsDetector.initialDetectionPerformed": "true",
-    "RunOnceActivity.MCP Project settings loaded": "true",
-    "RunOnceActivity.ShowReadmeOnStart": "true",
-    "RunOnceActivity.git.unshallow": "true",
-    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
-    "codeWithMe.voiceChat.enabledByDefault": "false",
-    "com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1": "true",
-    "git-widget-placeholder": "data",
-    "junie.onboarding.icon.badge.shown": "true",
-    "kotlin-language-version-configured": "true",
-    "node.js.detected.package.eslint": "true",
-    "node.js.detected.package.tslint": "true",
-    "node.js.selected.package.eslint": "(autodetect)",
-    "node.js.selected.package.tslint": "(autodetect)",
-    "nodejs_package_manager_path": "npm",
-    "project.structure.last.edited": "Global Libraries",
-    "project.structure.proportion": "0.0",
-    "project.structure.side.proportion": "0.2",
-    "settings.editor.selected.configurable": "preferences.keymap",
-    "to.speed.mode.migration.done": "true"
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;Application.ClubPulseApp.executor&quot;: &quot;Run&quot;,
+    &quot;Application.Main.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.clubpulse in clubix.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.test in clubix.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.test.java.clubhub in clubix.executor&quot;: &quot;Run&quot;,
+    &quot;Maven.clubix [org.openjfx:javafx-maven-plugin:0.0.8:jlink].executor&quot;: &quot;Run&quot;,
+    &quot;Maven.clubix [org.openjfx:javafx-maven-plugin:0.0.8:run].executor&quot;: &quot;Run&quot;,
+    &quot;Maven.clubix [test].executor&quot;: &quot;Run&quot;,
+    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.MCP Project settings loaded&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
+    &quot;codeWithMe.voiceChat.enabledByDefault&quot;: &quot;false&quot;,
+    &quot;com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1&quot;: &quot;true&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;tests&quot;,
+    &quot;junie.onboarding.icon.badge.shown&quot;: &quot;true&quot;,
+    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;project.structure.last.edited&quot;: &quot;Global Libraries&quot;,
+    &quot;project.structure.proportion&quot;: &quot;0.0&quot;,
+    &quot;project.structure.side.proportion&quot;: &quot;0.2&quot;,
+    &quot;settings.editor.selected.configurable&quot;: &quot;preferences.keymap&quot;,
+    &quot;to.speed.mode.migration.done&quot;: &quot;true&quot;
   }
-}]]></component>
-  <component name="RunManager" selected="Application.Main">
+}</component>
+  <component name="RunManager" selected="Application.ClubPulseApp">
     <configuration name="ClubPulseApp" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
       <option name="MAIN_CLASS_NAME" value="clubpulse.ClubPulseApp" />
       <module name="clubix" />
@@ -173,9 +239,9 @@
     </configuration>
     <recent_temporary>
       <list>
-        <item itemvalue="Application.Main" />
         <item itemvalue="Application.ClubPulseApp" />
         <item itemvalue="JUnit.test in clubix" />
+        <item itemvalue="Application.Main" />
       </list>
     </recent_temporary>
   </component>

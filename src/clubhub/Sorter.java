@@ -4,7 +4,7 @@ import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 
-/** [S5] Generic merge sort utility (stable). Used for lists of SportsActivity. */
+/** [S5] Generic merge sort utility (stable). Used across activities, members, coaches, and payments. */
 public final class Sorter {
     private Sorter() { }
 
@@ -34,6 +34,32 @@ public final class Sorter {
         return out;
     }
 
+    /** Generic comparator for any Timestamped entity (newest first). */
+    public static <T extends Timestamped> Comparator<T> byDateModifiedNewest() {
+        return (Comparator<T>) Comparator.comparing(Timestamped::getLastModified).reversed();
+    }
+
+    /** Generic comparator for any Timestamped entity (oldest first). */
+    public static <T extends Timestamped> Comparator<T> byDateModifiedOldest() {
+        return Comparator.comparing(Timestamped::getLastModified);
+    }
+
+    // ---- Activity comparators ----
     public static final Comparator<SportsActivity> BY_FEE = Comparator.comparingDouble(SportsActivity::getBaseFee);
     public static final Comparator<SportsActivity> BY_NAME = Comparator.comparing(a -> a.getName().toLowerCase());
+    public static final Comparator<SportsActivity> BY_NAME_DESC = BY_NAME.reversed();
+    public static final Comparator<SportsActivity> BY_DATE_MODIFIED = byDateModifiedNewest();
+    public static final Comparator<SportsActivity> BY_DATE_MODIFIED_ASC = byDateModifiedOldest();
+
+    // ---- Person (Member & Coach) comparators ----
+    public static final Comparator<Person> PERSON_BY_NAME = Comparator.comparing(p -> p.getName().toLowerCase());
+    public static final Comparator<Person> PERSON_BY_NAME_DESC = PERSON_BY_NAME.reversed();
+    public static final Comparator<Person> PERSON_BY_DATE_MODIFIED = byDateModifiedNewest();
+    public static final Comparator<Person> PERSON_BY_DATE_MODIFIED_ASC = byDateModifiedOldest();
+
+    // ---- Payment comparators ----
+    public static final Comparator<Payment> PAYMENT_BY_NAME = Comparator.comparing(p -> p.getMember().getName().toLowerCase());
+    public static final Comparator<Payment> PAYMENT_BY_NAME_DESC = PAYMENT_BY_NAME.reversed();
+    public static final Comparator<Payment> PAYMENT_BY_DATE_MODIFIED = byDateModifiedNewest();
+    public static final Comparator<Payment> PAYMENT_BY_DATE_MODIFIED_ASC = byDateModifiedOldest();
 }

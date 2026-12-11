@@ -1,11 +1,12 @@
 package clubhub;
 
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
-/** [S1] Abstract sports activity. Polymorphic fee, Comparable, Schedulable. */
-public abstract class SportsActivity implements Comparable<SportsActivity>, Schedulable {
+/** [S1] Abstract sports activity. Polymorphic fee, Comparable, Schedulable, Timestamped. */
+public abstract class SportsActivity implements Comparable<SportsActivity>, Schedulable, Timestamped {
     private final String id;
     private final String name;
     private final Coach coach;
@@ -13,12 +14,14 @@ public abstract class SportsActivity implements Comparable<SportsActivity>, Sche
     private final int capacity;
     private final double baseFee;
     private final List<Member> participants = new ArrayList<>();
+    private LocalDateTime lastModified;
 
     protected SportsActivity(String id, String name, Coach coach, Schedule schedule, int capacity, double baseFee) {
         if (capacity <= 0) throw new IllegalArgumentException("Capacity must be positive");
         if (baseFee < 0) throw new IllegalArgumentException("Fee cannot be negative");
         this.id = id; this.name = name; this.coach = coach;
         this.schedule = schedule; this.capacity = capacity; this.baseFee = baseFee;
+        this.lastModified = LocalDateTime.now();
     }
 
     /** Fee this member pays: depends on the activity type AND the membership discount. */
@@ -29,9 +32,16 @@ public abstract class SportsActivity implements Comparable<SportsActivity>, Sche
 
     public void addParticipant(Member m) throws ActivityFullException {
         if (isFull()) throw new ActivityFullException(name, capacity);
-        if (!participants.contains(m)) participants.add(m);
+        if (!participants.contains(m)) {
+            participants.add(m);
+            this.lastModified = LocalDateTime.now();
+        }
     }
-    public void removeParticipant(Member m) { participants.remove(m); }
+    public void removeParticipant(Member m) {
+        if (participants.remove(m)) {
+            this.lastModified = LocalDateTime.now();
+        }
+    }
     public boolean hasParticipant(Member m) { return participants.contains(m); }
     public List<Member> getParticipants() { return Collections.unmodifiableList(participants); }
 
@@ -42,6 +52,12 @@ public abstract class SportsActivity implements Comparable<SportsActivity>, Sche
     public int getCapacity() { return capacity; }
     public double getBaseFee() { return baseFee; }
     public int getEnrolledCount() { return participants.size(); }
+    @Override public LocalDateTime getLastModified() { return lastModified; }
+
+    public void setLastModified(LocalDateTime lastModified) {
+        if (lastModified == null) throw new IllegalArgumentException("Last modified date is required");
+        this.lastModified = lastModified;
+    }
 
     /** Start time of day first (Mon..Sun, then time), then fee. */
     @Override public int compareTo(SportsActivity o) {
