@@ -15,14 +15,17 @@ import java.time.DayOfWeek;
 import java.time.LocalDate;
 import java.util.ArrayList;
 
-/** [S3] The week as seven columns with per-day quick-add and coach/type filters. */
+/** [S3] The week as seven columns with per-day quick-add, coach/type filters, and Sort button. */
 public class TimetablePage extends Page {
+    private final SortButton sortBtn = new SortButton(true);
     private String coachId;      // null means all coaches
     private int typeIndex = 0;   // 0 = all, 1 = group, 2 = personal, 3 = tournament
     private String clashingId;   // the activity that blocked the last attempt
 
     public TimetablePage(MainPane app) {
         super(app);
+        sortBtn.select(SortMode.TIME_ASC);
+        sortBtn.setOnChange(this::refresh);
     }
 
     /** Pre-filters the timetable to one coach (used when jumping from Coaches or ActivityDetails). */
@@ -79,7 +82,7 @@ public class TimetablePage extends Page {
             column.setMinWidth(0);
             column.setPrefWidth(100); // equal preferred widths give seven equal columns
 
-            for (SportsActivity a : club.getActivitiesSorted()) {
+            for (SportsActivity a : club.getActivitiesSorted(sortBtn.activityComparator())) {
                 if (a.getSchedule().getDay() != day) continue;
                 if (coachId != null && !a.getCoach().getId().equals(coachId)) continue;
                 if (!matchesType(a)) continue;
@@ -91,7 +94,7 @@ public class TimetablePage extends Page {
 
         String count = shown == 1 ? "1 session shown." : shown + " sessions shown.";
         getChildren().setAll(new Banner("Weekly timetable", count + " Choose a session for details or click + on any day.", add),
-                row(12, coachFilter, space(), typeFilter),
+                row(12, coachFilter, space(), typeFilter, sortBtn),
                 week);
         if (clashingId != null) {
             SportsActivity other = club.findActivity(clashingId);

@@ -6,10 +6,18 @@
   <component name="ChangeListManager">
     <list default="true" id="4e534389-83fd-45f7-bfb4-d0f8a135ec2a" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/pom.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/clubpulse/LoginPane.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/clubpulse/LoginPane.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/clubpulse/MainPane.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/clubpulse/MainPane.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/clubpulse/MembersPage.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/clubpulse/MembersPage.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/maven-status/maven-compiler-plugin/compile/default-compile/inputFiles.lst" beforeDir="false" afterPath="$PROJECT_DIR$/target/maven-status/maven-compiler-plugin/compile/default-compile/inputFiles.lst" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/surefire-reports/TEST-clubhub.ActivityFeeTest.xml" beforeDir="false" afterPath="$PROJECT_DIR$/target/surefire-reports/TEST-clubhub.ActivityFeeTest.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/surefire-reports/TEST-clubhub.ClubManagerTest.xml" beforeDir="false" afterPath="$PROJECT_DIR$/target/surefire-reports/TEST-clubhub.ClubManagerTest.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/surefire-reports/TEST-clubhub.EnrollmentTest.xml" beforeDir="false" afterPath="$PROJECT_DIR$/target/surefire-reports/TEST-clubhub.EnrollmentTest.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/surefire-reports/TEST-clubhub.MembershipTest.xml" beforeDir="false" afterPath="$PROJECT_DIR$/target/surefire-reports/TEST-clubhub.MembershipTest.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/surefire-reports/TEST-clubhub.PaymentTest.xml" beforeDir="false" afterPath="$PROJECT_DIR$/target/surefire-reports/TEST-clubhub.PaymentTest.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/surefire-reports/TEST-clubhub.ScheduleTest.xml" beforeDir="false" afterPath="$PROJECT_DIR$/target/surefire-reports/TEST-clubhub.ScheduleTest.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/surefire-reports/TEST-clubhub.SorterTest.xml" beforeDir="false" afterPath="$PROJECT_DIR$/target/surefire-reports/TEST-clubhub.SorterTest.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/surefire-reports/clubhub.ClubManagerTest.txt" beforeDir="false" afterPath="$PROJECT_DIR$/target/surefire-reports/clubhub.ClubManagerTest.txt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/surefire-reports/clubhub.EnrollmentTest.txt" beforeDir="false" afterPath="$PROJECT_DIR$/target/surefire-reports/clubhub.EnrollmentTest.txt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/surefire-reports/clubhub.ScheduleTest.txt" beforeDir="false" afterPath="$PROJECT_DIR$/target/surefire-reports/clubhub.ScheduleTest.txt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/surefire-reports/clubhub.SorterTest.txt" beforeDir="false" afterPath="$PROJECT_DIR$/target/surefire-reports/clubhub.SorterTest.txt" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -40,61 +48,61 @@
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="9.148255532505651E-7" />
-      <entry key="MS500" value="0.061982295671143495" />
-      <entry key="S2" value="0.49927948543992634" />
-      <entry key="S5" value="0.8486265987958965" />
-      <entry key="S10" value="1.4745215115924024" />
-      <entry key="S30" value="3.102879320651669" />
-      <entry key="S60" value="4.567126947071424" />
-      <entry key="M2" value="11.501263147907936" />
-      <entry key="M5" value="59.38853183809061" />
-      <entry key="M10" value="132.6204833876467" />
-      <entry key="M15" value="182.38180187984483" />
-      <entry key="M30" value="278.28142346945157" />
-      <entry key="H1" value="392.00022472455976" />
-      <entry key="H2" value="499.2325762664641" />
-      <entry key="H4" value="576.775197634778" />
-      <entry key="D1" value="659.1565879917192" />
-      <entry key="W1" value="675.2547967667233" />
+      <entry key="MS100" value="6.293567376452985E-34" />
+      <entry key="MS500" value="6.224481481196325E-7" />
+      <entry key="S2" value="0.16211759431196004" />
+      <entry key="S5" value="2.9343063093501445" />
+      <entry key="S10" value="9.286329934995011" />
+      <entry key="S30" value="28.535178573987398" />
+      <entry key="S60" value="43.65581581800789" />
+      <entry key="M2" value="59.52318884547359" />
+      <entry key="M5" value="108.06931894256823" />
+      <entry key="M10" value="182.0820287428066" />
+      <entry key="M15" value="234.01863012817373" />
+      <entry key="M30" value="334.40672850221546" />
+      <entry key="H1" value="452.0886475756585" />
+      <entry key="H2" value="562.6121652393523" />
+      <entry key="H4" value="642.5438245969068" />
+      <entry key="D1" value="727.5434104828901" />
+      <entry key="W1" value="744.1651162176391" />
     </decayedCancelled>
     <decayedSelected>
       <entry key="MS100" value="1.0" />
       <entry key="MS500" value="1.0" />
-      <entry key="S2" value="1.0" />
-      <entry key="S5" value="1.0" />
-      <entry key="S10" value="1.0" />
-      <entry key="S30" value="1.000000000333206" />
-      <entry key="S60" value="1.0000182539305118" />
-      <entry key="M2" value="1.0042728644974137" />
-      <entry key="M5" value="1.1190876922319626" />
-      <entry key="M10" value="1.4945986486576555" />
-      <entry key="M15" value="1.9524193643851417" />
-      <entry key="M30" value="3.12625145352501" />
-      <entry key="H1" value="4.4296500167025705" />
-      <entry key="H2" value="5.480057498212632" />
-      <entry key="H4" value="6.166653479236113" />
-      <entry key="D1" value="6.849301697368687" />
-      <entry key="W1" value="6.9781582896857115" />
+      <entry key="S2" value="1.0000000743805162" />
+      <entry key="S5" value="1.001408141245661" />
+      <entry key="S10" value="1.037972814241509" />
+      <entry key="S30" value="1.4114318505523034" />
+      <entry key="S60" value="1.8554642984163898" />
+      <entry key="M2" value="2.289078637145199" />
+      <entry key="M5" value="2.7619418771842765" />
+      <entry key="M10" value="3.261223467996825" />
+      <entry key="M15" value="3.7563955739056416" />
+      <entry key="M30" value="4.977172047499822" />
+      <entry key="H1" value="6.326766120919169" />
+      <entry key="H2" value="7.417172500198968" />
+      <entry key="H4" value="8.131466118867447" />
+      <entry key="D1" value="8.842815991898592" />
+      <entry key="W1" value="8.977215001870723" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="2.9294844976129213E-4" />
-      <entry key="MS500" value="0.2532955556719514" />
-      <entry key="S2" value="1.1543942584110096" />
-      <entry key="S5" value="1.6914418728560676" />
-      <entry key="S10" value="2.3908991084203635" />
-      <entry key="S30" value="4.072658138410233" />
-      <entry key="S60" value="5.5514875914215365" />
-      <entry key="M2" value="12.497288683627646" />
-      <entry key="M5" value="60.503161540017324" />
-      <entry key="M10" value="134.11153822795524" />
-      <entry key="M15" value="184.33093800572826" />
-      <entry key="M30" value="281.4048904682677" />
-      <entry key="H1" value="396.4278192556186" />
-      <entry key="H2" value="504.7113236081674" />
-      <entry key="H4" value="582.9411003703677" />
-      <entry key="D1" value="666.0057483232728" />
-      <entry key="W1" value="682.2329344175987" />
+      <entry key="MS100" value="2.4927053850273286E-4" />
+      <entry key="MS500" value="0.19025479155334696" />
+      <entry key="S2" value="0.8223042704782108" />
+      <entry key="S5" value="3.780274852959396" />
+      <entry key="S10" value="10.236158093945907" />
+      <entry key="S30" value="29.896832698617864" />
+      <entry key="S60" value="45.474870601106346" />
+      <entry key="M2" value="61.78841018439589" />
+      <entry key="M5" value="110.8188834874817" />
+      <entry key="M10" value="185.33545317249713" />
+      <entry key="M15" value="237.7688393391917" />
+      <entry key="M30" value="339.3796203492165" />
+      <entry key="H1" value="458.4125888535173" />
+      <entry key="H2" value="570.0276334021979" />
+      <entry key="H4" value="650.674339491677" />
+      <entry key="D1" value="736.3860510948663" />
+      <entry key="W1" value="753.1423057047228" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -106,37 +114,39 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent"><![CDATA[{
-  "keyToString": {
-    "Application.ClubPulseApp.executor": "Run",
-    "JUnit.test in clubix.executor": "Run",
-    "JUnit.test.java.clubhub in clubix.executor": "Run",
-    "Maven.clubix [org.openjfx:javafx-maven-plugin:0.0.8:jlink].executor": "Run",
-    "Maven.clubix [org.openjfx:javafx-maven-plugin:0.0.8:run].executor": "Run",
-    "Maven.clubix [test].executor": "Run",
-    "ModuleVcsDetector.initialDetectionPerformed": "true",
-    "RunOnceActivity.MCP Project settings loaded": "true",
-    "RunOnceActivity.ShowReadmeOnStart": "true",
-    "RunOnceActivity.git.unshallow": "true",
-    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
-    "codeWithMe.voiceChat.enabledByDefault": "false",
-    "com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1": "true",
-    "git-widget-placeholder": "data",
-    "junie.onboarding.icon.badge.shown": "true",
-    "kotlin-language-version-configured": "true",
-    "node.js.detected.package.eslint": "true",
-    "node.js.detected.package.tslint": "true",
-    "node.js.selected.package.eslint": "(autodetect)",
-    "node.js.selected.package.tslint": "(autodetect)",
-    "nodejs_package_manager_path": "npm",
-    "project.structure.last.edited": "Global Libraries",
-    "project.structure.proportion": "0.0",
-    "project.structure.side.proportion": "0.2",
-    "settings.editor.selected.configurable": "preferences.keymap",
-    "to.speed.mode.migration.done": "true"
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;Application.ClubPulseApp.executor&quot;: &quot;Run&quot;,
+    &quot;Application.Main.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.clubpulse in clubix.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.test in clubix.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.test.java.clubhub in clubix.executor&quot;: &quot;Run&quot;,
+    &quot;Maven.clubix [org.openjfx:javafx-maven-plugin:0.0.8:jlink].executor&quot;: &quot;Run&quot;,
+    &quot;Maven.clubix [org.openjfx:javafx-maven-plugin:0.0.8:run].executor&quot;: &quot;Run&quot;,
+    &quot;Maven.clubix [test].executor&quot;: &quot;Run&quot;,
+    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.MCP Project settings loaded&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
+    &quot;codeWithMe.voiceChat.enabledByDefault&quot;: &quot;false&quot;,
+    &quot;com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1&quot;: &quot;true&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;sorting&quot;,
+    &quot;junie.onboarding.icon.badge.shown&quot;: &quot;true&quot;,
+    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;project.structure.last.edited&quot;: &quot;Global Libraries&quot;,
+    &quot;project.structure.proportion&quot;: &quot;0.0&quot;,
+    &quot;project.structure.side.proportion&quot;: &quot;0.2&quot;,
+    &quot;settings.editor.selected.configurable&quot;: &quot;preferences.keymap&quot;,
+    &quot;to.speed.mode.migration.done&quot;: &quot;true&quot;
   }
-}]]></component>
-  <component name="RunManager" selected="Application.Main">
+}</component>
+  <component name="RunManager" selected="Application.ClubPulseApp">
     <configuration name="ClubPulseApp" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
       <option name="MAIN_CLASS_NAME" value="clubpulse.ClubPulseApp" />
       <module name="clubix" />
@@ -173,9 +183,9 @@
     </configuration>
     <recent_temporary>
       <list>
-        <item itemvalue="Application.Main" />
         <item itemvalue="Application.ClubPulseApp" />
         <item itemvalue="JUnit.test in clubix" />
+        <item itemvalue="Application.Main" />
       </list>
     </recent_temporary>
   </component>

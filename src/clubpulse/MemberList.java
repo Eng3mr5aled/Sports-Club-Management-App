@@ -12,11 +12,12 @@ import javafx.scene.layout.VBox;
 import java.util.ArrayList;
 import java.util.List;
 
-/** [S2] A search box, plan filter chips, and the matching members. The list updates live while you type. */
+/** [S2] A search box, Sort button, plan filter chips, and the matching members. The list updates live. */
 public class MemberList extends VBox {
     private final ClubManager club;
     private final Field search = new Field("", "Search by name, ID, phone, or email");
     private final StyledButton clearBtn = StyledButton.secondary("x");
+    private final SortButton sortBtn = new SortButton().compact();
     private final Chips planFilter = new Chips("All", "Standard", "Premium", "Student");
     private final VBox rows = new VBox(8);
     private String selectedId; // null while nobody is chosen
@@ -43,8 +44,9 @@ public class MemberList extends VBox {
 
         planFilter.select(0);
         planFilter.setOnChange(this::refresh);
+        sortBtn.setOnChange(this::refresh);
 
-        HBox searchRow = Page.row(6, Page.grow(search), clearBtn);
+        HBox searchRow = Page.row(6, Page.grow(search), clearBtn, sortBtn);
         getChildren().addAll(searchRow, planFilter, rows);
     }
 
@@ -62,7 +64,7 @@ public class MemberList extends VBox {
         String chosenPlan = planFilter.getSelected() <= 0 ? null : planFilter.getValue();
 
         List<Member> found = new ArrayList<>();
-        for (Member member : club.getMembers()) {
+        for (Member member : club.getMembersSorted(sortBtn.personComparator())) {
             if (chosenPlan != null && !member.getMembershipType().equalsIgnoreCase(chosenPlan)) continue;
             if (!q.isEmpty()) {
                 boolean match = member.getName().toLowerCase().contains(q)

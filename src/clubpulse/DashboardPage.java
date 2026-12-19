@@ -19,8 +19,12 @@ import java.util.Map;
 
 /** [S5] The first screen: clickable totals, members per type, places per activity, next sessions, payments. */
 public class DashboardPage extends Page {
+    private final SortButton activitySortBtn = new SortButton(true).compact();
+
     public DashboardPage(MainPane app) {
         super(app);
+        activitySortBtn.select(SortMode.TIME_ASC);
+        activitySortBtn.setOnChange(this::refresh);
     }
 
     @Override
@@ -104,8 +108,9 @@ public class DashboardPage extends Page {
     }
 
     private Card placesTaken() {
-        Card card = new Card("Enrolled per activity");
-        for (SportsActivity a : club.getActivitiesSorted()) {
+        Card card = new Card();
+        card.getChildren().add(row(10, Theme.heading("Enrolled per activity", 16), space(), activitySortBtn));
+        for (SportsActivity a : club.getActivitiesSorted(activitySortBtn.activityComparator())) {
             double ratio = (double) a.getEnrolledCount() / a.getCapacity();
             MeterBar bar = new MeterBar(ratio, Theme.colorOf(a));
             bar.setTooltipText(a.getName() + ": " + a.getEnrolledCount() + " / " + a.getCapacity()

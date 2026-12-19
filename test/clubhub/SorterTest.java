@@ -4,6 +4,7 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
 import java.time.DayOfWeek;
+import java.time.LocalDateTime;
 import java.time.LocalTime;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -11,7 +12,7 @@ import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-/** Unit tests for the generic merge sort used to sort the activities. */
+/** Unit tests for the generic merge sort used across activities, members, coaches, and payments. */
 @DisplayName("Sorter - generic sort, comparators and stability")
 class SorterTest {
 
@@ -94,6 +95,42 @@ class SorterTest {
         Sorter.sort(list, Sorter.BY_NAME);
 
         assertEquals(Arrays.asList("A2", "A3", "A1"), ids(list));
+    }
+
+    @Test
+    @DisplayName("activities sort by date modified newest first and oldest first")
+    void sortsActivitiesByDateModified() {
+        LocalDateTime now = LocalDateTime.now();
+        SportsActivity a1 = activity("A1", "Oldest", 9, 100);
+        SportsActivity a2 = activity("A2", "Middle", 10, 100);
+        SportsActivity a3 = activity("A3", "Newest", 11, 100);
+        a1.setLastModified(now.minusDays(3));
+        a2.setLastModified(now.minusDays(1));
+        a3.setLastModified(now);
+
+        List<SportsActivity> list = new ArrayList<>(Arrays.asList(a1, a3, a2));
+        Sorter.sort(list, Sorter.BY_DATE_MODIFIED);
+        assertEquals(Arrays.asList("A3", "A2", "A1"), ids(list));
+
+        Sorter.sort(list, Sorter.BY_DATE_MODIFIED_ASC);
+        assertEquals(Arrays.asList("A1", "A2", "A3"), ids(list));
+    }
+
+    @Test
+    @DisplayName("members and coaches sort polymorphically by name and date modified")
+    void sortsPeopleByNameAndDateModified() {
+        LocalDateTime now = LocalDateTime.now();
+        Member m1 = new StandardMember("M1", "Ziad", "01011112222", "ziad@mail.com");
+        Member m2 = new PremiumMember("M2", "Amira", "01233334444", "amira@mail.com", "L-1");
+        m1.setLastModified(now.minusHours(5));
+        m2.setLastModified(now);
+
+        List<Person> people = new ArrayList<>(Arrays.asList(m1, m2));
+        Sorter.sort(people, Sorter.PERSON_BY_NAME);
+        assertEquals("M2", people.get(0).getId());
+
+        Sorter.sort(people, Sorter.PERSON_BY_DATE_MODIFIED);
+        assertEquals("M2", people.get(0).getId());
     }
 
     @Test

@@ -11,12 +11,15 @@ import javafx.scene.layout.VBox;
 import java.util.ArrayList;
 import java.util.List;
 
-/** [S4] Every payment, newest first, for the whole club or for one member. */
+/** [S4] Every payment, with member filter and Sort button (by Name or Date modified). */
 public class HistoryPage extends Page {
+    private final SortButton sortBtn = new SortButton();
     private String memberId; // null means all members
 
     public HistoryPage(MainPane app) {
         super(app);
+        sortBtn.select(SortMode.MODIFIED_NEWEST);
+        sortBtn.setOnChange(this::refresh);
     }
 
     public void select(String memberId) {
@@ -37,15 +40,19 @@ public class HistoryPage extends Page {
             refresh();
         });
 
-        List<Payment> payments = club.getPayments();
+        List<Payment> payments;
         if (memberId != null) {
             try {
-                payments = club.getPaymentHistory(memberId);
+                payments = new ArrayList<>(club.getPaymentHistory(memberId));
+                Sorter.sort(payments, sortBtn.paymentComparator());
             } catch (MemberNotFoundException e) {
                 app.showError(e);
                 return;
             }
+        } else {
+            payments = club.getPaymentsSorted(sortBtn.paymentComparator());
         }
+
         double total = 0;
         for (Payment p : payments) {
             if (p.isPaid()) total += p.getAmount();
@@ -57,13 +64,14 @@ public class HistoryPage extends Page {
                 Theme.muted("For"), Theme.muted("Amount"));
         headings.setPadding(new Insets(0, 14, 0, 14));
         lines.getChildren().add(headings);
-        for (int i = payments.size() - 1; i >= 0; i--) {
-            lines.getChildren().add(line(payments.get(i)));
+        for (Payment p : payments) {
+            lines.getChildren().add(line(p));
         }
         if (payments.isEmpty()) lines.getChildren().add(Theme.muted("No payments to show."));
 
         getChildren().setAll(new Banner("Payment history", count + ", " + Fmt.money(total) + " in total.", null),
-                filter, lines);
+                row(12, grow(filter), sortBtn),
+                lines);
     }
 
     private ClickableBox line(Payment p) {

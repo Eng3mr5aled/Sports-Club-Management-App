@@ -10,26 +10,33 @@ import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Circle;
 
-/** [S4] Activities to choose from, with free places and the fee for the chosen member. */
+/** [S4] Activities to choose from, with Sort button, free places, and fee for the chosen member. */
 public class ActivityList extends VBox {
     private final ClubManager club;
+    private final SortButton sortBtn = new SortButton(true).compact();
+    private final VBox rows = new VBox(8);
     private String selectedId;
+    private Member lastMember;
     private Runnable onSelect;
 
     public ActivityList(ClubManager club) {
         super(8);
         this.club = club;
+        sortBtn.select(SortMode.TIME_ASC);
+        sortBtn.setOnChange(() -> refresh(lastMember));
+        getChildren().addAll(Page.row(8, Theme.muted("Activities"), Page.space(), sortBtn), rows);
     }
 
     /** @param member the chosen member, or null if there is none yet */
     public void refresh(Member member) {
+        this.lastMember = member;
         // remember which row has the keyboard focus, because all rows are made again
         int focused = -1;
-        for (int i = 0; i < getChildren().size(); i++) {
-            if (getChildren().get(i).isFocused()) focused = i;
+        for (int i = 0; i < rows.getChildren().size(); i++) {
+            if (rows.getChildren().get(i).isFocused()) focused = i;
         }
-        getChildren().clear();
-        for (SportsActivity activity : club.getActivitiesSorted()) {
+        rows.getChildren().clear();
+        for (SportsActivity activity : club.getActivitiesSorted(sortBtn.activityComparator())) {
             VBox words = new VBox(2, Theme.strong(activity.getName()),
                     Theme.muted(Fmt.slot(activity.getSchedule()) + ", " + activity.getSchedule().getVenue()));
 
@@ -54,12 +61,12 @@ public class ActivityList extends VBox {
                 selectedId = activity.getId();
                 if (onSelect != null) onSelect.run();
             });
-            getChildren().add(box);
+            rows.getChildren().add(box);
         }
         if (club.getActivities().isEmpty()) {
-            getChildren().add(Theme.muted("No activities yet. Add one on the Activities screen."));
+            rows.getChildren().add(Theme.muted("No activities yet. Add one on the Activities screen."));
         }
-        if (focused >= 0 && focused < getChildren().size()) getChildren().get(focused).requestFocus();
+        if (focused >= 0 && focused < rows.getChildren().size()) rows.getChildren().get(focused).requestFocus();
     }
 
     public SportsActivity getSelected() {
